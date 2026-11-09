@@ -35,6 +35,10 @@ class AgentHTTP(unittest.TestCase):
   code,r=self.request('GET','/api/agent/admin',token=r['token']);self.assertEqual(code,200);self.assertIn('roles',r['config'])
   for path in ['/config/agents.json','/agent_service.py','/private_assets/agents/sessions.sqlite','/private_assets/agents/teacher-password.txt']:
    code,_=self.request('GET',path);self.assertEqual(code,404)
+ def test_public_font_head_and_private_assets_isolation(self):
+  c=http.client.HTTPConnection('127.0.0.1',self.http.server_address[1]);c.request('HEAD','/app/fonts/LXGWWenKaiLite-Regular.ttf');r=c.getresponse();r.read();self.assertEqual(r.status,200);self.assertIn('font',r.getheader('Content-Type'));self.assertIn('max-age=604800',r.getheader('Cache-Control'));c.close()
+  for path in ['/app/anything.ttf','/private_assets/agents/teacher-password.txt']:
+   self.assertEqual(self.request('GET',path)[0],404)
  def test_tts_cannot_read_arbitrary_text(self):
   a=self.new();code,_=self.request('POST','/api/agent/tts',{'role':'mother','text':'arbitrary private data'},a['token']);self.assertEqual(code,403)
 if __name__=='__main__':unittest.main()
