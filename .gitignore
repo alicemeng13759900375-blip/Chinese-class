@@ -1,0 +1,12 @@
+/private_assets/
+/work/
+/daughter-*.jpg
+/mother-*.jpg
+/daughter-*.png
+/mother-*.png
+__pycache__/
+
+/daughter.jpg
+/mother.jpg
+/daughter.jpeg
+/mother.jpeg

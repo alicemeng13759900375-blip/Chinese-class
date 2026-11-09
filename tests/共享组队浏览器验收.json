@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-09",
+  "browsers": [
+    "Chrome",
+    "ChatGPT in-app browser"
+  ],
+  "via_ui": true,
+  "direct_storage_completion_injection": false,
+  "individuals": [
+    {
+      "id": "55f126f1-0868-4d0a-9775-225896fccbff",
+      "label": "共享验收A（测试）",
+      "room": "PAIR1109",
+      "passed": 1,
+      "solved": 11
+    },
+    {
+      "id": "fb32fa84-ddd3-4b76-b9f3-099b5106a3ab",
+      "label": "共享验收B（测试）",
+      "room": "PAIR1109",
+      "passed": 1,
+      "solved": 11
+    }
+  ],
+  "team": {
+    "id": "ZrFWnFHh2xCConYr59RVbFsk",
+    "room": "PAIR1109",
+    "code": "跨浏览器验收组",
+    "members": [
+      "55f126f1-0868-4d0a-9775-225896fccbff",
+      "fb32fa84-ddd3-4b76-b9f3-099b5106a3ab"
+    ],
+    "clues": [
+      "safety",
+      "independence"
+    ]
+  },
+  "ui_tests": [
+    "A完成后B仍锁定",
+    "两端各11项任务和3枚徽章",
+    "空名册提示",
+    "跨浏览器名单邀请及取消",
+    "相同组号正式成组",
+    "刷新保留",
+    "双向Agent线索同步",
+    "两端进入真实双人调解任务"
+  ],
+  "python_tests_passed": 28,
+  "phone_lan_tested": false,
+  "new_audio_submission_tested": false,
+  "independent_agent_sessions": [
+    {
+      "learner": "55f126f1-0868-4d0a-9775-225896fccbff",
+      "roles": {
+        "mother": 1
+      }
+    },
+    {
+      "learner": "fb32fa84-ddd3-4b76-b9f3-099b5106a3ab",
+      "roles": {
+        "daughter": 1
+      }
+    }
+  ],
+  "unchanged_core_sha256": {
+    "app/personal-review.js": "6f8a281b9edb04c2cca780aa6ba04064c8ca82bc91b75f7bd45eb2d1495f760a",
+    "app/game-content.js": "88055bf4608670489c424d77fc00d3f34ca9c768d96d4c49f64989040f4eb63e",
+    "app/story.js": "b067296842005257452d9b06e715bc22376abdd74ae3a5759450137a1c73c05c",
+    "app/agent-ui.js": "0d2383ecdc2dbfe7fe18fa4658b0e6e0107a33bd33e2bb8bc2b988c8cb81f135",
+    "agent_service.py": "b72469b02bb6f365c8977c1d002cd4fb5475c4385cc06f4157570ce7e202c285"
+  }
+}

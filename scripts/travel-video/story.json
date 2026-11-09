@@ -1,0 +1,46 @@
+{
+  "title": "我想一个人去旅行",
+  "daughterAge": 21,
+  "motherAge": 48,
+  "duration": 60.0,
+  "note": "虚构家庭案例，不代表全部中国家庭。二维程序动画；本地合成配音。",
+  "voices": {
+    "daughter": "Tingting",
+    "mother": "Flo (中文（中国大陆）)"
+  },
+  "rate": 195,
+  "clips": [
+    {
+      "speaker": "daughter",
+      "text": "妈妈，假期我想一个人去旅行，试试自己安排生活。"
+    },
+    {
+      "speaker": "mother",
+      "text": "你已经二十一岁了，我理解。可是一个人在外面，我担心安全。"
+    },
+    {
+      "speaker": "daughter",
+      "text": "我会先查路线，订好住的地方。这样也能培养独立生活的能力。"
+    },
+    {
+      "speaker": "mother",
+      "text": "准备计划很好。不过，你没有独自出远门的经验。遇到问题怎么办？"
+    },
+    {
+      "speaker": "daughter",
+      "text": "我想先去附近的城市，只住一晚，也会每天和你联系。"
+    },
+    {
+      "speaker": "mother",
+      "text": "我不是不相信你。我只是担心，光靠计划还不够。"
+    },
+    {
+      "speaker": "daughter",
+      "text": "如果一直不试，我怎么积累经验呢？你愿意先看看我的计划吗？"
+    },
+    {
+      "speaker": "mother",
+      "text": "我愿意看。不过，现在我还不能放心答应。我们再想想，好吗？"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+// New fictional practice scenarios supplied by the teacher. Not quotations from the textbook.
+export const observerConfig={
+ version:1,title:'家庭规矩观察员',prototype:true,
+ categories:['生活态度','生活能力','与人交往','知识文化','性格培养','其他'],
+ cultureNote:'不同家庭可能有不同的教育方式，请根据本场景中的家庭规矩完成任务。',
+ sourceNote:'规矩和场景为教师新编的家庭教育练习，非教材原文。词语参考第12课第131、135页，表达与分类参考第136—137页。',
+ levels:[
+ {id:'dining',title:'家庭餐厅',categories:['生活态度'],available:true,
+  image:'/app/assets/observer/dining-room-v1.png',imageSize:[1536,1024],
+  alt:'家庭餐厅：左侧女孩把倾斜的大饭碗朝向垃圾桶，右侧男孩低头看手机；中间父母正在吃饭。',
+  story:'晚饭时间到了。这家人约定了两条用餐规矩。请观察画面，找出两个需要改变的行为。',
+  vocabulary:['规矩','对待','日常','生活态度'],expression:'这个家庭为什么希望孩子节约粮食？试着用“这样可以……”说一句。',
+  rules:[{id:'save-food',text:'吃多少盛多少，不浪费粮食。'},{id:'talk-at-table',text:'一家人吃饭时，先放下手机，和家人交流。'}],
+  hotspots:[
+   {id:'rice',region:{x:2,y:14,width:32,height:85},label:'观察左侧人物和物品',rule:'save-food',behavior:'把吃不完的饭倒掉',
+    success:'对了！这个家庭希望孩子养成节约粮食的习惯。吃多少盛多少，可以减少浪费。',retry:'再想一想。看看她手里的饭碗、落下的米饭和垃圾桶。'},
+   {id:'phone',region:{x:71,y:25,width:28,height:73},label:'观察右侧人物和物品',rule:'talk-at-table',behavior:'吃饭时低头玩手机',
+    success:'对了！吃饭时放下手机，更能和家人交流。这个家庭重视一起吃饭时的相处。',retry:'再观察一下。他在看什么？有没有回应正在吃饭的家人？'}]},
+ {id:'visiting',title:'去亲戚家做客',categories:['与人交往'],available:false,image:null,imageSize:[1536,1024],
+  vocabulary:['身份','交往','规矩','对待'],expression:'和别人交往时，为什么要注意礼貌？',
+  rules:[{id:'greet',text:'见到长辈和客人，应主动、礼貌地打招呼。'},{id:'permission',text:'使用别人的东西前，要先征得同意。'}],
+  plannedBehaviors:[{id:'no-greeting',behavior:'孩子直接走过，没有向长辈打招呼',rule:'greet'},{id:'take-item',behavior:'孩子没有询问就拿走别人的玩具',rule:'permission'}],hotspots:[]},
+ {id:'weekend',title:'周末在家',categories:['生活能力'],available:false,image:null,imageSize:[1536,1024],
+  vocabulary:['干活儿','能干','培养','能力','生活能力'],expression:'做家务可以培养孩子什么能力？',
+  rules:[{id:'tidy',text:'自己的物品要自己整理。'},{id:'chores',text:'按约定承担家务劳动。'}],
+  plannedBehaviors:[{id:'mess',behavior:'衣服、书本和物品散落一地',rule:'tidy'},{id:'avoid-chores',behavior:'轮到孩子洗碗，孩子却躺着玩手机',rule:'chores'}],hotspots:[]},
+ {id:'study',title:'家庭书房',categories:['知识文化','性格培养'],available:false,image:null,imageSize:[1536,1024],
+  vocabulary:['勤奋','刻苦','严格','灰心','尽力'],expression:'遇到困难时，你熟悉的家人会怎样鼓励你？',
+  rules:[{id:'try',text:'遇到困难时，先认真尝试，不轻易灰心。'},{id:'schedule',text:'按照约定安排学习和休息时间。'}],
+  plannedBehaviors:[{id:'give-up',behavior:'没有尝试就把作业本推开',rule:'try'},{id:'play-first',behavior:'作业未完成就玩游戏',rule:'schedule'}],hotspots:[]}
+ ]
+};
