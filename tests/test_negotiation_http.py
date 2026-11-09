@@ -18,6 +18,9 @@ class NegotiationHTTP(unittest.TestCase):
   c=http.client.HTTPConnection('127.0.0.1',self.http.server_address[1]);h={'Content-Type':'application/json'}
   if token:h['Authorization']='Bearer '+token
   c.request('POST' if data is not None else 'GET',path,json.dumps(data).encode() if data is not None else None,h);r=c.getresponse();v=json.loads(r.read());c.close();return r.status,v
+ def test_legacy_agent_capability_cannot_bypass_assigned_role(self):
+  old=self.a.create({'group':'old','members':['old'],'learner':'old','preview':True})
+  self.assertEqual(self.request('/api/agent/chat',{'role':'daughter','question':'为什么独立旅行？'},old['token'])[0],403)
  def test_student_cannot_create_unrestricted_agent_or_control_teacher(self):
   c=self.p.register({'id':'http-A','label':'合成HTTP验收','room':'HTTP'})
   self.p.progress(c['token'],{'review':{'version':4,'solved':{k:True for k in self.p.tasks},'badges':[True]*3}})

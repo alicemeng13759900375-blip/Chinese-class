@@ -106,7 +106,9 @@ CREATE TABLE IF NOT EXISTS n_audit(id INTEGER PRIMARY KEY,room TEXT,action TEXT,
    return created
  def guard_agent(self,token,role=None):
   session=self.agents.session(token);scope=json.loads(session['scope'])
-  if not scope.get('workflow'):return
+  if not scope.get('workflow'):
+   if not scope.get('trusted_teacher_preview'):raise AgentError('旧版调查已归档，请从新版A/B身份入口开始。',403)
+   return
   with self.db() as d:s=d.execute('SELECT role,agent_sid FROM n_students WHERE learner=?',(scope['flowOwner'],)).fetchone()
   assigned='mother' if s and s['role']=='A' else 'daughter'
   if not s or s['agent_sid']!=session['id'] or not s['role'] or assigned!=scope['assignedRole'] or (role and assigned!=role):raise AgentError('你只能向所代表人物的Agent调查。',403)

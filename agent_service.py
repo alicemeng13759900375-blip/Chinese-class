@@ -41,6 +41,11 @@ class AgentService:
   sid=secrets.token_urlsafe(18);token=secrets.token_urlsafe(32);now=time.time()
   with self.db() as d:d.execute('INSERT INTO sessions(id,token_hash,scope,created,updated) VALUES(?,?,?,?,?)',(sid,self.digest(token),json.dumps(safe,ensure_ascii=False),now,now))
   return {'id':sid,'token':token,**self.summary(sid)}
+ def create_teacher_preview(self,token,scope):
+  self.require_admin(token);created=self.create(scope)
+  with self.db() as d:
+   r=d.execute('SELECT scope FROM sessions WHERE id=?',(created['id'],)).fetchone();safe=json.loads(r['scope']);safe['trusted_teacher_preview']=True;d.execute('UPDATE sessions SET scope=? WHERE id=?',(json.dumps(safe,ensure_ascii=False),created['id']))
+  return created
  def rows(self,sid,role=None):
   with self.db() as d:rows=d.execute('SELECT * FROM turns WHERE sid=?'+(' AND role=?' if role else '')+' ORDER BY created',(sid,role) if role else (sid,)).fetchall()
   return [dict(r) for r in rows]

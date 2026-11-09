@@ -48,7 +48,7 @@ class Handler(SimpleHTTPRequestHandler):
             if self.command=='GET' and path=='/api/agent/health':result=service.health()
             elif self.command=='POST' and path=='/api/agent/session':
                 if (data.get('scope') or {}).get('workflow'):result=self.workflow().bind_agent(token)
-                else:service.require_admin(token);result=service.create(data.get('scope'))
+                else:result=service.create_teacher_preview(token,data.get('scope'))
             elif self.command=='GET' and path=='/api/agent/session':result=service.summary(service.session(token)['id'])
             elif self.command=='DELETE' and path=='/api/agent/session':result=service.delete(token)
             elif self.command=='POST' and path=='/api/agent/chat':

@@ -22,9 +22,8 @@ export async function syncClassroom(){
    if(lastSent[p.id]!==hash){const result=await api('progress',payload,p.id);lastSent[p.id]=hash;if(p.id===options.getActive())accept(result)}
   }catch(e){if(p.id===options.getActive())throw e}}
   const identity=options.getActive();if(!identity){Object.assign(sharedClassroom,{connected:true,loading:false,self:null,team:null,roster:[],invitations:[]});notify();return}
-  if(pendingStory){const item=pendingStory;const result=await api('story',{team:item.team,story:item.story});if(pendingStory===item)pendingStory=null;if(sharedClassroom.team?.id===item.team)sharedClassroom.team.story=result.story}
-  // Sync any confirmed classroom-audio receipt; the original audio stays in its original IndexedDB.
-  const receipts=read(RECEIPTS),receipt=receipts[identity];if(receipt){await api('receipt',{...receipt,hasAudio:true},identity);delete receipts[identity];put(RECEIPTS,receipts)}
+  // Old story/receipt drafts stay locally archived. The new server workflow owns
+  // private clues and voice records; replaying legacy endpoints would block sync.
   accept(await api('status'));
  }catch(e){sharedClassroom.connected=false;sharedClassroom.loading=false;sharedClassroom.error='共享组队连接失败：'+e.message;notify()}finally{inflight=null}})();return inflight;
 }
