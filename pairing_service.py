@@ -48,7 +48,10 @@ CREATE TABLE IF NOT EXISTS members(learner TEXT PRIMARY KEY,team TEXT NOT NULL,F
   passed=review.get('version')==self.version and count==len(self.tasks) and len(badges)==3 and all(x is True for x in badges)
   with self.db() as db:
    actor=self.actor(db,token);legacy=str(data.get('legacyGroup') or '')[:20].strip().upper();label=self.clean(data.get('label',actor['label']));room=self.clean(data.get('room',actor['room'])).upper()
-   if room!=actor['room'] and db.execute('SELECT 1 FROM members WHERE learner=?',(actor['id'],)).fetchone():raise AgentError('已加入小组，不能切换课堂。',409)
+   if room!=actor['room']:
+    has_flow=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='n_students'").fetchone()
+    if has_flow and db.execute('SELECT 1 FROM n_students WHERE learner=? AND role IS NOT NULL',(actor['id'],)).fetchone():raise AgentError('身份已确认，切换课堂请联系教师。',409)
+    if not has_flow and db.execute('SELECT 1 FROM members WHERE learner=?',(actor['id'],)).fetchone():raise AgentError('已加入小组，不能切换课堂。',409)
    # Completion is monotonic for this game version. One token can update only its own record.
    db.execute('UPDATE learners SET label=?,room=?,passed=MAX(passed,?),solved=MAX(solved,?),updated=?,legacy_group=? WHERE id=?',(label,room,int(passed),count,time.time(),legacy,actor['id']))
   return self.status(token)

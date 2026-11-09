@@ -46,3 +46,5 @@ export function mergeSharedStory(story,remote=sharedClassroom.team?.story){
  for(const k of ['clues','visited','history','agentClues'])story[k]=[...new Set([...(story[k]||[]),...(remote[k]||[])])];
  story.agentEvidence={...remote.agentEvidence,...story.agentEvidence};return story;
 }
+
+export function classroomAccess(){return credential(options?.getActive())?.token||''}

@@ -141,6 +141,8 @@ class AgentService:
  def admin_login(self,password):
   if not hmac.compare_digest(str(password),self.password):raise AgentError('教师口令不正确。',401)
   token=secrets.token_urlsafe(32);self.admin_tokens[token]=time.time()+3600;return {'token':token}
+ def require_admin(self,token):
+  if self.admin_tokens.get(token,0)<time.time():raise AgentError('请使用本机教师口令登录。',401)
  def admin(self,token):
   if self.admin_tokens.get(token,0)<time.time():raise AgentError('请使用本机教师口令登录。',401)
   with self.db() as d:rows=d.execute('SELECT id,scope,updated,consent FROM sessions ORDER BY updated DESC').fetchall()

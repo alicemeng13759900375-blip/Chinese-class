@@ -19,7 +19,9 @@ class AgentHTTP(unittest.TestCase):
   try:value=json.loads(raw)
   except ValueError:value={}
   return r.status,value
- def new(self):return self.request('POST','/api/agent/session',{'scope':{'group':'HTTP-unit-test','members':['test'],'learner':'test'}})[1]
+ def new(self):
+  admin=self.service.admin_login(self.service.password)['token']
+  return self.request('POST','/api/agent/session',{'scope':{'group':'HTTP-unit-test','members':['test'],'learner':'test','preview':True}},token=admin)[1]
  def test_session_tokens_and_evidence(self):
   a=self.new();b=self.new();code,_=self.request('GET','/api/agent/session');self.assertEqual(code,401)
   code,r=self.request('POST','/api/agent/chat',{'role':'mother','question':'您以前遇到过什么事？'},a['token']);self.assertEqual(code,200);self.assertEqual(r['clues'],['safety'])

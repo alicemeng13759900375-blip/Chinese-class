@@ -9,7 +9,8 @@ import json
 import threading
 from agent_service import AgentService, AgentError
 from pairing_service import PairingService
-_AGENT_LOCK=threading.Lock()
+from negotiation_service import NegotiationService,CardConflict
+_AGENT_LOCK=threading.RLock()
 
 ROOT = Path(__file__).resolve().parent
 class Handler(SimpleHTTPRequestHandler):
@@ -33,18 +34,25 @@ class Handler(SimpleHTTPRequestHandler):
         if origin and origin not in {'http://'+h for h in hosts}:
             raise AgentError('不接受其他网站的请求。',403)
         size=int(self.headers.get('Content-Length','0'))
-        if size>2200000:raise AgentError('请求太大。',413)
+        limit=28000000 if urlsplit(self.path).path=='/api/negotiation/voice' else 2200000
+        if size<0 or size>limit:raise AgentError('请求太大。',413)
         try:return json.loads(self.rfile.read(size)) if size else {}
         except (ValueError,UnicodeError):raise AgentError('请求格式不正确。')
     def api_dispatch(self):
         try:
             data=self.api_request();path=urlsplit(self.path).path;service=self.agent()
             token=self.headers.get('Authorization','').removeprefix('Bearer ')
+            if path not in ('/api/agent/health','/api/agent/session','/api/agent/admin/login','/api/agent/admin'):
+                self.workflow().guard_agent(token,data.get('role'))
+            elif path=='/api/agent/session' and self.command!='POST':self.workflow().guard_agent(token)
             if self.command=='GET' and path=='/api/agent/health':result=service.health()
-            elif self.command=='POST' and path=='/api/agent/session':result=service.create(data.get('scope'))
+            elif self.command=='POST' and path=='/api/agent/session':
+                if (data.get('scope') or {}).get('workflow'):result=self.workflow().bind_agent(token)
+                else:service.require_admin(token);result=service.create(data.get('scope'))
             elif self.command=='GET' and path=='/api/agent/session':result=service.summary(service.session(token)['id'])
             elif self.command=='DELETE' and path=='/api/agent/session':result=service.delete(token)
-            elif self.command=='POST' and path=='/api/agent/chat':result=service.chat(token,data.get('role'),data.get('question',''))
+            elif self.command=='POST' and path=='/api/agent/chat':
+                result=service.chat(token,data.get('role'),data.get('question',''));self.workflow().guard_agent(token,data.get('role'))
             elif self.command=='POST' and path=='/api/agent/task':result=service.enter_task(token)
             elif self.command=='POST' and path=='/api/agent/consent':result=service.consent(token,data.get('consent'))
             elif self.command=='POST' and path=='/api/agent/asr':result=service.transcribe(token,data.get('wav',''))
@@ -65,20 +73,55 @@ class Handler(SimpleHTTPRequestHandler):
             if self.command=='POST' and path=='/api/classroom/register':result=service.register(data)
             elif self.command=='POST' and path=='/api/classroom/progress':result=service.progress(token,data)
             elif self.command=='GET' and path=='/api/classroom/status':result=service.status(token)
-            elif self.command=='POST' and path=='/api/classroom/join':result=service.join(token,data)
+            elif self.command=='POST' and path=='/api/classroom/join':
+                if not service.status(token)['self']['passed']:raise AgentError('请先完成个人复习。',403)
+                raise AgentError('新版由教师配对A/B身份，请进入家庭调解室选择身份。',409)
             elif self.command=='POST' and path=='/api/classroom/cancel':result=service.cancel(token)
-            elif self.command=='POST' and path=='/api/classroom/story':result=service.save_story(token,data)
-            elif self.command=='POST' and path=='/api/classroom/receipt':result=service.receipt(token,data)
+            elif self.command=='POST' and path=='/api/classroom/story':raise AgentError('新版调查线索只保存在各人名下，不再按旧小组合并。',409)
+            elif self.command=='POST' and path=='/api/classroom/receipt':raise AgentError('新版须完成三轮协商与双方确认的结果卡。',409)
             else:raise AgentError('共享组队接口不存在。',404)
             self.api_json(result)
         except AgentError as e:self.api_json({'error':e.message},e.status)
         except Exception:self.api_json({'error':'共享组队操作失败，请刷新名单重试。'},500)
+    def workflow(self):
+        # RLock permits lazy services to be initialized together without recursive deadlocks.
+        with _AGENT_LOCK:
+            if not hasattr(self.server,'pairing_service'):self.server.pairing_service=PairingService(ROOT)
+            if not hasattr(self.server,'negotiation_service'):self.server.negotiation_service=NegotiationService(ROOT,self.server.pairing_service,self.agent())
+        return self.server.negotiation_service
+    def negotiation_dispatch(self):
+        try:
+            data=self.api_request();path=urlsplit(self.path).path.removeprefix('/api/negotiation/');service=self.workflow();token=self.headers.get('Authorization','').removeprefix('Bearer ')
+            if self.command=='GET' and path in ('media','teacher-media'):
+                from urllib.parse import parse_qs
+                identity=parse_qs(urlsplit(self.path).query).get('id',[''])[0];file=service.media(token,identity,path=='teacher-media');raw=file.read_bytes();self.send_response(200);self.send_header('Content-Type','audio/wav');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
+            if self.command=='GET' and path=='state':result=service.state(token)
+            elif self.command=='POST' and path=='video':result=service.video(token,data)
+            elif self.command=='POST' and path=='role':result=service.choose_role(token,data)
+            elif self.command=='POST' and path=='inquiry-done':result=service.finish_inquiry(token)
+            elif self.command=='POST' and path=='consent':result=service.consent(token,data.get('value'))
+            elif self.command=='POST' and path=='voice':result=service.voice(token,data)
+            elif self.command=='POST' and path=='voice-confirm':result=service.confirm_voice(token,data)
+            elif self.command=='POST' and path=='round-done':result=service.ack_round(token,data)
+            elif self.command=='POST' and path=='card':result=service.save_card(token,data)
+            elif self.command=='POST' and path=='card-confirm':result=service.confirm_card(token,data)
+            elif self.command=='POST' and path=='card-submit':result=service.confirm_card(token,data,True)
+            elif self.command=='POST' and path=='teacher-state':result=service.teacher_state(token,data.get('room','FAMILY12'))
+            elif self.command=='POST' and path=='teacher-action':result=service.teacher_action(token,data)
+            elif self.command=='POST' and path=='project':result=service.project(token,data)
+            else:raise AgentError('课堂接口不存在。',404)
+            self.api_json(result)
+        except CardConflict as e:self.api_json({'error':e.message,'card':e.card},409)
+        except AgentError as e:self.api_json({'error':e.message},e.status)
+        except Exception:self.api_json({'error':'课堂操作失败，请保留草稿并重试。'},500)
     def do_POST(self):
-        if urlsplit(self.path).path.startswith('/api/classroom/'):self.classroom_dispatch()
+        if urlsplit(self.path).path.startswith('/api/negotiation/'):self.negotiation_dispatch()
+        elif urlsplit(self.path).path.startswith('/api/classroom/'):self.classroom_dispatch()
         elif urlsplit(self.path).path.startswith('/api/agent/'):self.api_dispatch()
         else:self.send_error(404)
     def do_DELETE(self):
-        if urlsplit(self.path).path.startswith('/api/classroom/'):self.classroom_dispatch()
+        if urlsplit(self.path).path.startswith('/api/negotiation/'):self.negotiation_dispatch()
+        elif urlsplit(self.path).path.startswith('/api/classroom/'):self.classroom_dispatch()
         elif urlsplit(self.path).path.startswith('/api/agent/'):self.api_dispatch()
         else:self.send_error(404)
     def serve_video(self, head=False):
@@ -134,6 +177,8 @@ class Handler(SimpleHTTPRequestHandler):
         if not head: self.wfile.write(file.read_bytes())
 
     def do_GET(self):
+        if urlsplit(self.path).path.startswith('/api/negotiation/'):
+            self.negotiation_dispatch(); return
         if urlsplit(self.path).path.startswith('/api/classroom/'):
             self.classroom_dispatch(); return
         if urlsplit(self.path).path.startswith('/api/agent/'):

@@ -27,13 +27,13 @@ export const npcLines={
   },
   "win2": {
     "npc": "park",
-    "text": "档案全部核对完成！快来领取你的通行证。",
-    "src": "/app/audio/win2-cb71783f83.wav"
+    "text": "档案全部核对完成！快来领取你的资格证。",
+    "src": "/app/audio/win2-e8b89e791e.wav"
   },
   "passport": {
     "npc": "park",
-    "text": "三关全部通过！带着通行证，去和同伴合作吧。",
-    "src": "/app/audio/passport-ac0cbc2d77.wav"
+    "text": "三关全部通过！带着资格证，先去了解人物的想法吧。",
+    "src": "/app/audio/passport-07f42e8a8b.wav"
   },
   "ready": {
     "npc": "chen",
