@@ -272,3 +272,11 @@ input:disabled, select:disabled, textarea:disabled { background-color: #f0ecdf; 
 
 .observer-prompt-card { background: linear-gradient(135deg, var(--terracotta-start), var(--terracotta-deep)); }
 .observer-prompt-card p, .observer-prompt-card>span { color: #fff; }
+
+/* Student name and number entry, with the same warm shared controls. */
+.learnerbar #learner-entry { display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px; width:100%; flex:1 1 100%; }
+#learner-entry label { flex:1 1 260px; margin:0; }
+#learner-entry input { width:100%; }
+#learner-entry button { flex:0 0 auto; min-height:49px; }
+.game-view .learnerbar { display:none; }
+@media(max-width:760px){.learnerbar #learner-entry { gap:12px; }#learner-entry label, #learner-entry button { flex-basis:100%; width:100%; }}
