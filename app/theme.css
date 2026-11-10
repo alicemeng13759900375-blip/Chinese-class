@@ -9,17 +9,25 @@
 :root {
   --font-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'KaiTi_GB2312', 'Lesson WenKai', serif;
   --font-code: ui-monospace, 'SFMono-Regular', Consolas, var(--font-kai);
-  --ink: #293645;
-  --muted: #596873;
-  --green: #28664f;
-  --line: #e2dfd5;
-  --surface: #fffefa;
-  --page: #f7f5ef;
-  --accent-soft: #eeeafb;
-  --accent-ink: #6251a0;
-  --radius-card: 20px;
-  --radius-control: 12px;
-  --shadow-card: 0 4px 0 #e9e4d8, 0 10px 24px #273d3410;
+  --ink: #303447;
+  --muted: #6d705f;
+  --green: #345c46;
+  --line: #e3d6b8;
+  --surface: #fffcf7;
+  --page: #f1eadb;
+  --accent-soft: #e9eedf;
+  --accent-ink: #345c46;
+  --radius-card: 22px;
+  --radius-control: 15px;
+  --shadow-card: 0 4px 0 #e3d6b85c, 0 14px 28px #62533812;
+  --cream: #fffcf7;
+  --sand: #e3d6b8;
+  --button-shadow: #d9ccb1;
+  --terracotta: #ad4733;
+  --terracotta-start: #bf573e;
+  --terracotta-deep: #9a3627;
+  --sage: #e9eedf;
+  --gold: #c5a867;
   font-family: var(--font-kai);
   font-size: 18px;
   line-height: 1.85;
@@ -78,7 +86,7 @@ header { min-height: 94px; height: auto; padding-block: 16px; }
 nav { flex-wrap: wrap; }
 nav button { font-size: 18px; }
 nav button.active, .neg-teacher-tabs button.primary {
-  background: var(--accent-soft); color: var(--accent-ink); border: 1px solid #d9cff2; box-shadow: none;
+  background: var(--accent-soft); color: var(--accent-ink); border: 1px solid #b5c5a8; box-shadow: 0 3px 0 #c8d2bb;
 }
 main { max-width: 1320px; padding-top: 30px; }
 .notice { font-size: 14px; line-height: 1.8; background: #f4efdf; color: #71613b; }
@@ -204,3 +212,63 @@ th { font-size: 16px; }
 .agent-turn p, .clue-card { font-size: 18px; line-height: 1.9; }
 .agent-turn small { font-size: 15px; }
 .agent-dialogue #agent-hints>div>button:first-child { font-size: 18px; }
+
+/* Observer palette shared across student, teacher, game and story controls. */
+body { background: radial-gradient(ellipse at 15% 0%, #faf6ed 0%, #f1eadb 65%, #e9dfcc 100%); color: var(--ink); min-height: 100vh; }
+header { background: var(--surface); border-bottom-color: var(--sand); }
+.mark { background: #2d4136; color: #efd98d; border-radius: 17px; border-bottom: 4px solid #182f24; }
+.notice { background: #f0eadb; color: #756b50; border-color: var(--sand); }
+button { background: #fffcf6; color: var(--ink); border-color: #decfaf; box-shadow: 0 4px 0 var(--button-shadow); }
+button:hover:not(:disabled) { background: #f8efdb; border-color: #c5ad7f; box-shadow: 0 4px 0 #cbbb97; }
+button:active:not(:disabled) { box-shadow: 0 1px 0 var(--button-shadow); }
+button.primary { background: var(--green); border-color: #2d513e; color: #fff8ec; box-shadow: 0 4px 0 #233f30; }
+button.primary:hover:not(:disabled) { background: #2d513e; border-color: #233f30; box-shadow: 0 4px 0 #1f392b; }
+nav button { border: 1px solid #decfaf; background: #fffcf6; box-shadow: 0 4px 0 var(--button-shadow); }
+nav button.active, .neg-teacher-tabs button.primary { background: var(--sage); color: var(--green); border-color: #b5c5a8; box-shadow: 0 4px 0 #c8d2bb; }
+nav button.active:hover:not(:disabled), .neg-teacher-tabs button.primary:hover:not(:disabled) { background: #e0e8d5; color: #2d513e; border-color: #a6b998; box-shadow: 0 4px 0 #becbad; }
+button:disabled { opacity: .58; box-shadow: 0 2px 0 #ddd4c1; }
+button.danger { color: #9a3627; border-color: #d9ab98; background: #fff3e9; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline-color: #a8833d; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: #fffdf9; border-color: #decfaf; color: var(--ink); }
+input:disabled, select:disabled, textarea:disabled { background-color: #f0ecdf; }
+.card, .learnerbar, .quest-arena, .badge-reveal, .passport, .clue-dialog { background-color: var(--surface); border: 2px solid var(--sand); }
+.hero { background: linear-gradient(135deg, var(--terracotta-start), var(--terracotta-deep)); border: 2px solid #b24a35; color: #fff8ec; box-shadow: 0 12px 20px #8e3e2b16; }
+.hero h1 { color: #fff8ec; }.hero p, .hero .eyebrow { color: #fff; }.hero::after { color: #ffe5cf15; }
+.tag { background: #eef0e3; color: #617149; border-radius: 9px; }
+.tag.amber { background: #f5e7c7; color: #805d29; }
+.feedback, .dialogue, .observer-expression, .neg-role-banner { background: #edf0e3; border-color: #b3c4a1; }
+.closed, .card.locked { background: #eeeade; border-color: #d9d2c1; }
+.card.locked button:disabled { background: #e1ddcf; color: #65675e; border-color: #cbc4b2; }
+.neg-role { background: #f5f2e7; border: 2px solid var(--sand); border-radius: var(--radius-card); }
+.neg-round-track li { background: #f0eadb; border-color: var(--sand); }
+.neg-round-track .current { background: var(--green); border-color: #2d513e; color: #fff8ec; }
+.neg-round-track .done { background: #e6efdf; border-color: #a4be98; color: #345c46; }
+.neg-role-banner { border-left-color: #6d8b61; }
+.neg-root fieldset, .board-section, .clue-card { border-color: var(--sand); }
+.neg-outcome-card #neg-card-save-status, .teacher-node-preview { background: #f0eadb; }
+.quest-opening { background: radial-gradient(at top left, #edf0e3, #fffcf7 70%); border-color: var(--sand); }
+.challenge-board { background: #f6f0e3; border-color: var(--sand); }
+.quest-stop { background: #f0eadb; border-color: var(--sand); }
+.quest-stop.now { background: #e9eedf; border-color: #8da47a; }
+.quest-stop.won { background: #f5e8c8; border-color: #c5a867; }
+.vn-tools button, .vn-sound button, .voice-actions button, .npc-audio-controls button { background: #fffcf6; border-color: #decfaf; color: var(--ink); }
+.vn-choices button { background: var(--surface); border-color: #decfaf; }
+.vn-choices button:hover:not(:disabled) { background: #f8efdb; border-color: #c5ad7f; }
+.vn-speaker { background: var(--green); color: #fff8ec; }
+/* Scene hitboxes must stay transparent; keep solved/selected learning feedback. */
+.observer-hotspot, .observer-hotspot:disabled { box-shadow: none; background: transparent; }
+.observer-hotspot.solved { background: #4c99610c; opacity: 1; }
+.observer-hotspot:hover:not(:disabled), .observer-hotspot:focus-visible { background: #fff9db12; border-color: #f4dd9c; box-shadow: inset 0 0 0 2px #244c4050, 0 0 0 3px #fff8; }
+.observer-hotspot.selected { border-color: #f6cf78; background: transparent; box-shadow: inset 0 0 0 2px #8c6830, 0 0 0 3px #fff8; }
+.observer-rule:disabled { opacity: 1; }
+.observer-toolbar button[aria-pressed=true] { background: var(--ink); color: #fff8ec; border-color: var(--ink); }
+@media (max-width:760px) { nav { gap: 10px; } button { min-height: 46px; } .hero { padding: 28px 22px; } }
+/* Answer-state colors take precedence over the shared hover treatment. */
+.option.correct, .option.correct:hover:not(:disabled) { background: #e7f2e5; border-color: #6d9a63; }
+.option.wrong, .option.wrong:hover:not(:disabled) { background: #fff0e9; border-color: #bc7968; }
+.gift-token.selected, .gift-token.selected:hover:not(:disabled) { background: #fff0b9; border-color: #b99949; box-shadow: 0 0 0 2px #dac07a; }
+.gift-token.solved, .gift-token.solved:disabled { background: #e2ecd8; color: #527442; border-color: #a6bd92; box-shadow: none; opacity: 1; }
+.observer-rule.matched, .observer-rule.matched:hover:not(:disabled) { background: #e8f2e7; border-color: #7aa483; }
+
+.observer-prompt-card { background: linear-gradient(135deg, var(--terracotta-start), var(--terracotta-deep)); }
+.observer-prompt-card p, .observer-prompt-card>span { color: #fff; }
