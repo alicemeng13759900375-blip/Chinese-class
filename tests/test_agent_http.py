@@ -39,6 +39,11 @@ class AgentHTTP(unittest.TestCase):
   c=http.client.HTTPConnection('127.0.0.1',self.http.server_address[1]);c.request('HEAD','/app/fonts/LXGWWenKaiLite-Regular.ttf');r=c.getresponse();r.read();self.assertEqual(r.status,200);self.assertIn('font',r.getheader('Content-Type'));self.assertIn('max-age=604800',r.getheader('Cache-Control'));c.close()
   for path in ['/app/anything.ttf','/private_assets/agents/teacher-password.txt']:
    self.assertEqual(self.request('GET',path)[0],404)
+ def test_speech_review_is_teacher_only(self):
+  for path in ['/api/speech-review/state','/api/speech-review/audio?id='+'a'*64]:self.assertEqual(self.request('GET',path)[0],401)
+  self.assertEqual(self.request('POST','/api/speech-review/analyze',{'text':'调查'} )[0],401)
+  token=self.service.admin_login(self.service.password)['token'];code,r=self.request('GET','/api/speech-review/state',token=token);self.assertEqual(code,200);self.assertEqual(r['mode'],'audition-only')
+  code,r=self.request('POST','/api/speech-review/analyze',{'text':'我已经长大了，想独立处理问题。'},token);self.assertEqual(code,200);self.assertTrue(r['matches'])
  def test_tts_cannot_read_arbitrary_text(self):
   a=self.new();code,_=self.request('POST','/api/agent/tts',{'role':'mother','text':'arbitrary private data'},a['token']);self.assertEqual(code,403)
 if __name__=='__main__':unittest.main()

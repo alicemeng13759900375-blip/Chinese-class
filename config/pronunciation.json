@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "notation": "数字1—4表示声调，5表示轻声；词典保存本调，非所有语境的唯一表层声调。",
+  "rules": [
+    {
+      "id": "p1",
+      "phrase": "调解",
+      "pinyin": [
+        "tiao2",
+        "jie3"
+      ],
+      "display": "tiáo jiě",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p2",
+      "phrase": "调查",
+      "pinyin": [
+        "diao4",
+        "cha2"
+      ],
+      "display": "diào chá",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p3",
+      "phrase": "长大",
+      "pinyin": [
+        "zhang3",
+        "da4"
+      ],
+      "display": "zhǎng dà",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p4",
+      "phrase": "长时间",
+      "pinyin": [
+        "chang2",
+        "shi2",
+        "jian1"
+      ],
+      "display": "cháng shí jiān",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p5",
+      "phrase": "重新",
+      "pinyin": [
+        "chong2",
+        "xin1"
+      ],
+      "display": "chóng xīn",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p6",
+      "phrase": "重视",
+      "pinyin": [
+        "zhong4",
+        "shi4"
+      ],
+      "display": "zhòng shì",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p7",
+      "phrase": "处理",
+      "pinyin": [
+        "chu3",
+        "li3"
+      ],
+      "display": "chǔ lǐ",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p8",
+      "phrase": "到处",
+      "pinyin": [
+        "dao4",
+        "chu4"
+      ],
+      "display": "dào chù",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p9",
+      "phrase": "行程",
+      "pinyin": [
+        "xing2",
+        "cheng2"
+      ],
+      "display": "xíng chéng",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p10",
+      "phrase": "银行",
+      "pinyin": [
+        "yin2",
+        "hang2"
+      ],
+      "display": "yín háng",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p11",
+      "phrase": "做得好",
+      "pinyin": [
+        "zuo4",
+        "de5",
+        "hao3"
+      ],
+      "display": "zuò de hǎo",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p12",
+      "phrase": "得到",
+      "pinyin": [
+        "de2",
+        "dao4"
+      ],
+      "display": "dé dào",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p13",
+      "phrase": "我得去",
+      "pinyin": [
+        "wo3",
+        "dei3",
+        "qu4"
+      ],
+      "display": "wǒ děi qù",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p14",
+      "phrase": "我得再",
+      "pinyin": [
+        "wo3",
+        "dei3",
+        "zai4"
+      ],
+      "display": "wǒ děi zài",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p15",
+      "phrase": "规矩",
+      "pinyin": [
+        "gui1",
+        "ju5"
+      ],
+      "display": "guī ju",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p16",
+      "phrase": "觉得",
+      "pinyin": [
+        "jue2",
+        "de5"
+      ],
+      "display": "jué de",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p17",
+      "phrase": "干活儿",
+      "pinyin": [
+        "gan4",
+        "huo2",
+        "er2"
+      ],
+      "display": "gàn huór",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": true
+    },
+    {
+      "id": "p18",
+      "phrase": "教会了我",
+      "pinyin": [
+        "jiao1",
+        "hui4",
+        "le5",
+        "wo3"
+      ],
+      "display": "jiāo huì le wǒ",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p19",
+      "phrase": "教会我",
+      "pinyin": [
+        "jiao1",
+        "hui4",
+        "wo3"
+      ],
+      "display": "jiāo huì wǒ",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p20",
+      "phrase": "不放心",
+      "pinyin": [
+        "bu4",
+        "fang4",
+        "xin1"
+      ],
+      "display": "bù fàng xīn",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p21",
+      "phrase": "一个人",
+      "pinyin": [
+        "yi1",
+        "ge4",
+        "ren2"
+      ],
+      "display": "yī gè rén",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    },
+    {
+      "id": "p22",
+      "phrase": "想想",
+      "pinyin": [
+        "xiang3",
+        "xiang5"
+      ],
+      "display": "xiǎng xiang",
+      "note": "词语或语境读音；表层变调另行计算。",
+      "erhua": false
+    }
+  ]
+}

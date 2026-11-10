@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "deployment": "audition-only",
+  "samples": [
+    {
+      "id": "narrator",
+      "role": "narrator",
+      "label": "画外音 · 视频前背景",
+      "text": "假期快到了。大学生小雨想一个人去杭州旅行两天。周五晚上，她兴冲冲地把这个想法告诉妈妈。没想到，两个人很快就吵了起来。这场争吵到底是怎么回事？让我们一起看看。"
+    },
+    {
+      "id": "mother",
+      "role": "mother",
+      "label": "妈妈 · 担心与犹豫",
+      "text": "我得再想想，她一个人出去，我还是不放心。"
+    },
+    {
+      "id": "daughter",
+      "role": "daughter",
+      "label": "小雨 · 独立愿望",
+      "text": "我已经长大了，想试着独立处理问题。"
+    },
+    {
+      "id": "agent",
+      "role": "mother",
+      "label": "Agent语音测试文本（非课堂标准答案）",
+      "text": "作为调解员，我会先做调查，重新了解这家的规矩。我觉得，双方都希望得到理解，但对安全和独立还有不同看法。"
+    },
+    {
+      "id": "polyphones",
+      "role": "narrator",
+      "label": "专项校验 · 多音字对照",
+      "text": "调解之前先做调查。孩子已经长大，不能长时间等待。重新讨论，也要重视安全。自己处理问题，不要到处求助。安排好行程，再去银行。你做得好，就能得到支持；我得去看看。"
+    },
+    {
+      "id": "prosody",
+      "role": "daughter",
+      "label": "专项校验 · 轻声、儿化与语流",
+      "text": "我觉得，这家的规矩很清楚。妈妈教会了我干活儿。我想想办法，不放心也要说清楚。一个人去旅行，一天也不能马虎。你好，请理解我的想法。"
+    }
+  ],
+  "engines": {
+    "system": {
+      "label": "现有macOS系统声 · 对照",
+      "voices": [
+        "Tingting",
+        "Flo (中文（中国大陆）)",
+        "Reed (中文（中国大陆）)"
+      ],
+      "roles": {
+        "mother": "Flo (中文（中国大陆）)",
+        "daughter": "Tingting",
+        "narrator": "Reed (中文（中国大陆）)"
+      },
+      "phoneme_control": false
+    },
+    "kokoro": {
+      "label": "MLX Kokoro 82M · 原生前端",
+      "voices": [
+        "zf_xiaobei",
+        "zf_xiaoyi",
+        "zf_xiaoxiao",
+        "zf_xiaoni",
+        "zm_yunxi"
+      ],
+      "roles": {
+        "mother": "zf_xiaoyi",
+        "daughter": "zf_xiaobei",
+        "narrator": "zm_yunxi"
+      },
+      "model_dir": "kokoro",
+      "phoneme_control": false
+    },
+    "kokoro_controlled": {
+      "label": "MLX Kokoro 82M · 语境音素校正实验",
+      "voices": [
+        "zf_xiaobei",
+        "zf_xiaoyi",
+        "zf_xiaoxiao",
+        "zf_xiaoni",
+        "zm_yunxi"
+      ],
+      "roles": {
+        "mother": "zf_xiaoyi",
+        "daughter": "zf_xiaobei",
+        "narrator": "zm_yunxi"
+      },
+      "model_dir": "kokoro",
+      "phoneme_control": true
+    },
+    "qwen": {
+      "label": "MLX Qwen3-TTS 0.6B 8bit · 预设音色",
+      "voices": [
+        "Serena",
+        "Vivian",
+        "Uncle_Fu"
+      ],
+      "roles": {
+        "mother": "Serena",
+        "daughter": "Vivian",
+        "narrator": "Uncle_Fu"
+      },
+      "model_dir": "qwen",
+      "phoneme_control": false,
+      "emotion_instruct": false
+    }
+  }
+}

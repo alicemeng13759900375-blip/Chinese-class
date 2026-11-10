@@ -10,6 +10,7 @@ import threading
 from agent_service import AgentService, AgentError
 from pairing_service import PairingService
 from negotiation_service import NegotiationService,CardConflict
+from speech_review_service import SpeechReviewService
 _AGENT_LOCK=threading.RLock()
 
 ROOT = Path(__file__).resolve().parent
@@ -115,6 +116,8 @@ class Handler(SimpleHTTPRequestHandler):
         except AgentError as e:self.api_json({'error':e.message},e.status)
         except Exception:self.api_json({'error':'课堂操作失败，请保留草稿并重试。'},500)
     def do_POST(self):
+        if urlsplit(self.path).path.startswith('/api/speech-review/'):
+            self.speech_review_dispatch(); return
         if urlsplit(self.path).path.startswith('/api/negotiation/'):self.negotiation_dispatch()
         elif urlsplit(self.path).path.startswith('/api/classroom/'):self.classroom_dispatch()
         elif urlsplit(self.path).path.startswith('/api/agent/'):self.api_dispatch()
@@ -176,7 +179,30 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         if not head: self.wfile.write(file.read_bytes())
 
+    def speech_review_dispatch(self):
+        try:
+            data=self.api_request();token=self.headers.get('Authorization','').removeprefix('Bearer ')
+            self.agent().require_admin(token)
+            with _AGENT_LOCK:
+                if not hasattr(self.server,'speech_review_service'):self.server.speech_review_service=SpeechReviewService(ROOT,self.agent())
+            service=self.server.speech_review_service;path=urlsplit(self.path).path.removeprefix('/api/speech-review/')
+            if self.command=='GET' and path=='state':result=service.state(token)
+            elif self.command=='GET' and path=='audio':
+                from urllib.parse import parse_qs
+                raw=service.audio(token,parse_qs(urlsplit(self.path).query).get('id',[''])[0]);self.send_response(200);self.send_header('Content-Type','audio/wav');self.send_header('Content-Length',str(len(raw)));self.send_header('Cache-Control','private, no-store');self.end_headers();self.wfile.write(raw);return
+            elif self.command=='POST' and path=='analyze':result=service.analyze(token,data)
+            elif self.command=='POST' and path=='rules':result=service.save_rules(token,data)
+            elif self.command=='POST' and path=='generate':result=service.generate(token,data)
+            elif self.command=='POST' and path=='approve':result=service.approve(token,data)
+            else:raise AgentError('语音审核接口不存在。',404)
+            self.api_json(result)
+        except AgentError as e:self.api_json({'error':str(e)},e.status)
+        except ValueError as e:self.api_json({'error':str(e)},400)
+        except Exception:self.api_json({'error':'语音审核暂不可用，正式教学语音不受影响。'},500)
+
     def do_GET(self):
+        if urlsplit(self.path).path.startswith('/api/speech-review/'):
+            self.speech_review_dispatch(); return
         if urlsplit(self.path).path.startswith('/api/negotiation/'):
             self.negotiation_dispatch(); return
         if urlsplit(self.path).path.startswith('/api/classroom/'):

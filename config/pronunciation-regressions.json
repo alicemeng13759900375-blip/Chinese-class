@@ -1,0 +1,210 @@
+{
+  "p1": {
+    "text": "调解",
+    "expected": {
+      "调解": [
+        "tiao2",
+        "jie3"
+      ]
+    }
+  },
+  "p2": {
+    "text": "调查",
+    "expected": {
+      "调查": [
+        "diao4",
+        "cha2"
+      ]
+    }
+  },
+  "p3": {
+    "text": "长大",
+    "expected": {
+      "长大": [
+        "zhang3",
+        "da4"
+      ]
+    }
+  },
+  "p4": {
+    "text": "长时间",
+    "expected": {
+      "长时间": [
+        "chang2",
+        "shi2",
+        "jian1"
+      ]
+    }
+  },
+  "p5": {
+    "text": "重新",
+    "expected": {
+      "重新": [
+        "chong2",
+        "xin1"
+      ]
+    }
+  },
+  "p6": {
+    "text": "重视",
+    "expected": {
+      "重视": [
+        "zhong4",
+        "shi4"
+      ]
+    }
+  },
+  "p7": {
+    "text": "处理",
+    "expected": {
+      "处理": [
+        "chu3",
+        "li3"
+      ]
+    }
+  },
+  "p8": {
+    "text": "到处",
+    "expected": {
+      "到处": [
+        "dao4",
+        "chu4"
+      ]
+    }
+  },
+  "p9": {
+    "text": "行程",
+    "expected": {
+      "行程": [
+        "xing2",
+        "cheng2"
+      ]
+    }
+  },
+  "p10": {
+    "text": "银行",
+    "expected": {
+      "银行": [
+        "yin2",
+        "hang2"
+      ]
+    }
+  },
+  "p11": {
+    "text": "做得好",
+    "expected": {
+      "做得好": [
+        "zuo4",
+        "de5",
+        "hao3"
+      ]
+    }
+  },
+  "p12": {
+    "text": "得到",
+    "expected": {
+      "得到": [
+        "de2",
+        "dao4"
+      ]
+    }
+  },
+  "p13": {
+    "text": "我得去",
+    "expected": {
+      "我得去": [
+        "wo3",
+        "dei3",
+        "qu4"
+      ]
+    }
+  },
+  "p14": {
+    "text": "我得再",
+    "expected": {
+      "我得再": [
+        "wo3",
+        "dei3",
+        "zai4"
+      ]
+    }
+  },
+  "p15": {
+    "text": "规矩",
+    "expected": {
+      "规矩": [
+        "gui1",
+        "ju5"
+      ]
+    }
+  },
+  "p16": {
+    "text": "觉得",
+    "expected": {
+      "觉得": [
+        "jue2",
+        "de5"
+      ]
+    }
+  },
+  "p17": {
+    "text": "干活儿",
+    "expected": {
+      "干活儿": [
+        "gan4",
+        "huo2",
+        "er2"
+      ]
+    }
+  },
+  "p18": {
+    "text": "教会了我",
+    "expected": {
+      "教会了我": [
+        "jiao1",
+        "hui4",
+        "le5",
+        "wo3"
+      ]
+    }
+  },
+  "p19": {
+    "text": "教会我",
+    "expected": {
+      "教会我": [
+        "jiao1",
+        "hui4",
+        "wo3"
+      ]
+    }
+  },
+  "p20": {
+    "text": "不放心",
+    "expected": {
+      "不放心": [
+        "bu4",
+        "fang4",
+        "xin1"
+      ]
+    }
+  },
+  "p21": {
+    "text": "一个人",
+    "expected": {
+      "一个人": [
+        "yi1",
+        "ge4",
+        "ren2"
+      ]
+    }
+  },
+  "p22": {
+    "text": "想想",
+    "expected": {
+      "想想": [
+        "xiang3",
+        "xiang5"
+      ]
+    }
+  }
+}
