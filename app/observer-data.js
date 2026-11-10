@@ -5,7 +5,7 @@ export const observerConfig={
  cultureNote:'不同家庭可能有不同的教育方式，请根据本场景中的家庭规矩完成任务。',
  sourceNote:'规矩和场景为教师新编的家庭教育练习，非教材原文。分类与部分表达参考第12课第131、135—137页；本关提示词为情境用语，不等同于教材生词表。',
  levels:[
- {id:'dining',title:'家庭餐厅',categories:['生活态度','与人交往'],available:true,
+ {id:'dining',recording:{required:true,minSeconds:2,maxSeconds:90,revision:'dining-elders-v1'},title:'家庭餐厅',categories:['生活态度','与人交往'],available:true,
   image:'/app/assets/observer/dining-room-v2.png',imageSize:[1536,1024],
   alt:'家庭餐厅：奶奶仍站在左侧空椅旁，女孩已经伸筷夹菜，父母放下筷子等待；右侧男孩低头看手机。',
   story:'晚饭时间到了。这家人约定了两条用餐规矩。请观察画面，找出两个需要改变的行为。',
