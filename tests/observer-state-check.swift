@@ -10,17 +10,20 @@ c.evaluateScript("""
 const config=observerConfig;function assert(v,m){if(!v)throw Error(m)}
 let a=freshObserver(),b=freshObserver();
 assert(!observerCanEnter(a,1),'Cannot skip first level');
-assert(!observerMatch(a,0,'rice','talk-at-table').ok,'Wrong rule allows retry');
-assert(!a.solved.rice,'Wrong attempt earns nothing');
-assert(observerMatch(a,0,'rice','save-food').ok,'First correct match');
+assert(!observerMatch(a,0,'early-chopsticks','talk-at-table').ok,'Wrong rule allows retry');
+assert(!a.solved['early-chopsticks'],'Wrong attempt earns nothing');
+assert(observerMatch(a,0,'early-chopsticks','wait-for-elders').ok,'First correct match');
 assert(!observerLevelPassed(a,0),'One match is not enough');
-assert(!observerMatch(a,0,'phone','save-food').ok&&a.solved.rice,'Retry keeps previous success');
-a=JSON.parse(JSON.stringify(a));assert(a.solved.rice&&!a.solved.phone,'Saved JSON restores earned-only progress');
+assert(!observerMatch(a,0,'phone','wait-for-elders').ok&&a.solved['early-chopsticks'],'Retry keeps previous success');
+a=JSON.parse(JSON.stringify(a));assert(a.solved['early-chopsticks']&&!a.solved.phone,'Saved JSON restores earned-only progress');
 assert(observerMatch(a,0,'phone','talk-at-table').passed,'Both matches pass dining');
 assert(observerCanEnter(a,1),'Next-level button may now open upcoming preview');
 assert(!observerAllPassed(a),'One sample never grants four-level completion');
 assert(!observerCanEnter(a,2),'Unavailable second level cannot be bypassed');
-assert(!b.solved.rice&&!observerLevelPassed(b,0),'Independent learner state');
+assert(!b.solved['early-chopsticks']&&!observerLevelPassed(b,0),'Independent learner state');
+const legacy={version:1,level:0,solved:{rice:true,phone:true},attempts:{},started:{dining:true}};
+assert(!observerLevelPassed(legacy,0)&&legacy.solved.phone,'Old rice completion never completes new etiquette target; phone progress retained');
+assert(observerMatch(legacy,0,'early-chopsticks','wait-for-elders').passed,'New etiquette answer completes retained phone progress');
 for(const level of config.levels.filter(l=>l.available)){
  assert(level.rules.length===2&&level.hotspots.length===2,'Exactly two rules and targets');
  assert(new Set(level.hotspots.map(h=>h.rule)).size===2,'One target per rule');
