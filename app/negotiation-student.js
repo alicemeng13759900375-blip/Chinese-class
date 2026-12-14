@@ -7,6 +7,7 @@ import {scene,scaffolds} from './content.js';
 import {storySound,stopStoryAudio} from './story-audio.js';
 import {audioStore} from './storage.js';
 import {esc,flowRequest,ownAccess,loadVoice,base64Blob,TurnRecorder,importRecording} from './negotiation-transport.js';
+import {speechSupported,attachSpeechButton} from './speech-input.js';
 import {representatives,negotiationRounds,outcomeOptions,cardPhrases,cornerPhrases,quickScaffolds,quickWordBank,quickExamples} from './negotiation-data.js';
 import {introHTML,outcomeHTML,summaryHTML} from './mediation-views.js';
 let mounted=null,summaryCache={};
@@ -214,7 +215,7 @@ export function renderNegotiation(shell,{mode='mediation',go}){
    node.querySelector('.neg-message-text').textContent=m.transcript||'（没有文字）';
    const before=container.children[index];if(before!==node)container.insertBefore(node,before||null);
   }if(!messages.length&&!container.children.length)container.innerHTML='<p class="neg-empty small">还没有发言。</p>';else if(messages.length)container.querySelector('.neg-empty')?.remove()}
- function voiceBox(kind){return `<div class="neg-voice-box"><p class="small">建议2—3分钟。录完核对文字再提交。</p><div class="actions"><button id="neg-record">开始录音</button><button id="neg-stop" disabled>停止录音</button><span id="neg-record-time">00:00</span></div><label>或选择本机已有录音<input id="neg-audio-file" type="file" accept="audio/*"></label><div id="neg-draft-preview"></div><p id="neg-voice-status" role="status"></p><div id="neg-voice-confirm" hidden><details><summary>未经修改的机器转写</summary><p id="neg-raw-draft"></p></details><label>请核对并修正实际说出的内容<textarea id="neg-transcript" maxlength="6000"></textarea></label><button id="neg-send-voice" class="primary">确认文字并提交个人作业</button></div><button id="neg-retry-upload" hidden>重试上传保留的录音</button></div>`}
+ function voiceBox(kind){return `<div class="neg-voice-box"><p class="small">建议2—3分钟。录完核对文字再提交。</p><div class="actions"><button id="neg-record">开始录音</button><button id="neg-stop" disabled>停止录音</button><span id="neg-record-time">00:00</span></div><label>或选择本机已有录音<input id="neg-audio-file" type="file" accept="audio/*"></label><div id="neg-draft-preview"></div><p id="neg-voice-status" role="status"></p><div id="neg-voice-confirm" hidden><details><summary>未经修改的机器转写</summary><p id="neg-raw-draft"></p></details><label>请核对并修正实际说出的内容<textarea id="neg-transcript" maxlength="6000"></textarea><button type="button" id="neg-voice-speak" class="voice-input-btn" title="说一段话，自动转成文字填入">🎙 语音输入</button></label><button id="neg-send-voice" class="primary">确认文字并提交个人作业</button></div><button id="neg-retry-upload" hidden>重试上传保留的录音</button></div>`}
  function textBox(kind,quick=false){return `<div class="neg-text-box"><p class="small">${quick?'B 先说，A 后说。写三句话：立场 → 回应 → 建议。':'用三句话：立场 → 回应 → 建议。'}</p><label>我的发言<textarea id="neg-text-input" maxlength="2000" rows="5" placeholder="${quick?'先写你的立场，再回应同伴，最后给一个建议。':'先回应同伴一句，再说你的理由和建议。'}"></textarea></label><div class="actions"><button id="neg-send-text" class="primary">发送给同伴</button></div><p id="neg-text-status" role="status" class="small"></p></div>`}
 function bindText(kind){const key=`neg-text-draft:${identity}:${ctx.state.team?.id}:${ctx.state.team.round}:${kind}`,area=$('#neg-text-input'),status=t=>{if($('#neg-text-status'))$('#neg-text-status').textContent=t};if(!area)return;area.value=localStorage.getItem(key)||'';area.oninput=()=>localStorage.setItem(key,area.value);$('#neg-send-text').onclick=async()=>{const text=area.value.trim();if(text.length<2){status('先写一句再发送。');return}const btn=$('#neg-send-text');btn.disabled=true;status('正在发送…');localStorage.removeItem(key);try{await act('message',{team:ctx.state.team.id,text});if($('#neg-text-input'))$('#neg-text-input').value='';if($('#neg-text-status'))$('#neg-text-status').textContent='已发送给同伴。'}catch(e){localStorage.setItem(key,text);if($('#neg-text-input'))$('#neg-text-input').value=text;status('没有发送成功，文字还在，可以再试。');if($('#neg-send-text'))$('#neg-send-text').disabled=false}}}
  function updateVoicePermission(allowed){ctx.voiceAllowed=allowed;if($('#neg-record'))$('#neg-record').disabled=!allowed||ctx.recorder.recording||ctx.recorder.pending||ctx.uploading;if($('#neg-audio-file'))$('#neg-audio-file').disabled=!allowed||ctx.recorder.recording||ctx.uploading;if($('#neg-send-voice'))$('#neg-send-voice').disabled=!allowed||ctx.uploading;}
@@ -229,6 +230,7 @@ function bindText(kind){const key=`neg-text-draft:${identity}:${ctx.state.team?.
   $('#neg-stop').onclick=async()=>{const blob=await ctx.recorder.stop();$('#neg-stop').disabled=true;updateVoicePermission(ctx.voiceAllowed);if(blob)await keep(blob)};
   $('#neg-audio-file').onchange=async e=>{if(e.target.files[0]){try{await keep(await importRecording(e.target.files[0]))}catch(err){status(err.message)}}};$('#neg-retry-upload').onclick=upload;
   $('#neg-send-voice').onclick=async()=>{if(!ctx.pendingVoice)return;try{const data=await act('voice-confirm',{id:ctx.pendingVoice.id,version:ctx.pendingVoice.version,transcript:$('#neg-transcript').value});localStorage.removeItem(key);await audioStore('delete',key);ctx.pendingVoice=null;ctx.blob=null;$('#neg-voice-confirm').hidden=true;$('#neg-draft-preview').innerHTML='';status('个人作业已提交。')}catch{}};
+  const speakBtn=$('#neg-voice-speak');if(speakBtn){const ta=$('#neg-transcript');if(speechSupported())attachSpeechButton(speakBtn,ta,status);else speakBtn.disabled=true;}
   try{if(localStorage.getItem(key)){const blob=await audioStore('get',key);if(blob&&alive())await keep(blob,true)}}catch{status('旧录音草稿读取失败，请保留本机音频副本。')}
  }
  let cardController=null;
@@ -270,7 +272,11 @@ function createCard(area,getState,poll,error,alive){
    catch(e){cardRec=null;status('麦克风未能开启，可直接输入文字。')}
   }
  }
- area.querySelectorAll('[data-voice-input]').forEach(b=>b.onclick=()=>toggleVoice(b));
+ area.querySelectorAll('[data-voice-input]').forEach(b=>{
+  const ta=$('#neg-'+b.dataset.voiceInput);
+  if(speechSupported()) attachSpeechButton(b,ta,status);
+  else b.onclick=()=>toggleVoice(b);
+ });
  function update(s){if(!s.card)return;const c=s.card;if(!current||c.version>=current.version)current=c;if(!dirty)fill(current.data);else if(!saving&&!conflict&&current.version!==dirty.version)showConflict(current);
   const open=s.team.submit_allowed&&s.control.card_open&&s.control.discussion_open&&!s.control.paused&&c.status!=='submitted';cardOpen=open;area.querySelectorAll('textarea,input').forEach(n=>n.disabled=!open);area.querySelectorAll('[data-voice-input]').forEach(b=>b.disabled=!open||asrBusy);$('#neg-save-card').disabled=!open||saving;$('#neg-confirm-card').disabled=!open||!!dirty||!!conflict;$('#neg-submit-card').disabled=!open||!!dirty||c.a_confirm!==c.version||c.b_confirm!==c.version;$('#neg-card-confirmations').textContent=`第${c.version}版 · A${c.a_confirm===c.version?'已确认':'未确认'} · B${c.b_confirm===c.version?'已确认':'未确认'}`;$('#neg-card-comment').textContent='教师评语：'+(c.comment||'暂无');if(c.status==='submitted'){status('已正式提交 · '+new Date(c.submitted*1000).toLocaleString('zh-CN'));localStorage.removeItem(key);dirty=null}else if(!dirty&&!saving)status(open?`已同步 · 第${c.version}版。任何修改都会取消双方确认。`:'等待教师开放结果卡提交。');if(dirty&&!saving&&!conflict&&open)save();
  }
