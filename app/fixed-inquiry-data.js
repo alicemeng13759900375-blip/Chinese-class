@@ -61,7 +61,7 @@ export const fixedInquiry={
   "characters": {
     "mother": {
       "name": "妈妈",
-      "portrait": "/app/assets/vn-mother.png",
+      "portrait": "/app/assets/vn-mother.webp",
       "questions": [
         {
           "id": "mother-1",
@@ -99,7 +99,7 @@ export const fixedInquiry={
     },
     "daughter": {
       "name": "小雨",
-      "portrait": "/app/assets/vn-daughter.png",
+      "portrait": "/app/assets/vn-daughter.webp",
       "questions": [
         {
           "id": "daughter-1",

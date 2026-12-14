@@ -6,12 +6,12 @@ export function introHTML(quick=false){
  return `<section class="neg-intro-view" id="neg-intro">
  <div class="neg-intro-head"><span class="eyebrow">情景说明 · 进入调解室之前</span><h2>你们现在的身份：家庭调解员</h2></div>
  <div class="neg-intro-stage">
-  <div class="neg-intro-person mom">${'<img src="/app/assets/vn-mother.png" alt="妈妈的角色立绘">'}<span class="neg-intro-name">妈妈</span><span class="neg-intro-bubble b1">她一个人去外地，我怎么放心？</span></div>
+  <div class="neg-intro-person mom">${'<img src="/app/assets/vn-mother.webp" alt="妈妈的角色立绘">'}<span class="neg-intro-name">妈妈</span><span class="neg-intro-bubble b1">她一个人去外地，我怎么放心？</span></div>
   <div class="neg-intro-middle">
    <div class="neg-mediator a">${figure('left','调解员甲')}<b>调解员 A</b><span class="neg-mediator-bubble">我来听妈妈说</span></div>
    <div class="neg-mediator b">${figure('right','调解员乙')}<b>调解员 B</b><span class="neg-mediator-bubble">我来听女儿说</span></div>
   </div>
-  <div class="neg-intro-person girl">${'<img src="/app/assets/vn-daughter.png" alt="小雨的角色立绘">'}<span class="neg-intro-name">小雨（女儿）</span><span class="neg-intro-bubble b2">我已经不是小孩子了！</span></div>
+  <div class="neg-intro-person girl">${'<img src="/app/assets/vn-daughter.webp" alt="小雨的角色立绘">'}<span class="neg-intro-name">小雨（女儿）</span><span class="neg-intro-bubble b2">我已经不是小孩子了！</span></div>
  </div>
  <div class="neg-intro-note">
   ${quick?'<p><strong>讨论问题：</strong>小雨应该一个人去旅行吗？</p>':''}

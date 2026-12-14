@@ -18,11 +18,11 @@ export const chapter={
   "characters": {
     "mother": {
       "name": "妈妈",
-      "portrait": "/app/assets/vn-mother.png"
+      "portrait": "/app/assets/vn-mother.webp"
     },
     "daughter": {
       "name": "小雨",
-      "portrait": "/app/assets/vn-daughter.png"
+      "portrait": "/app/assets/vn-daughter.webp"
     }
   },
   "required": [],
