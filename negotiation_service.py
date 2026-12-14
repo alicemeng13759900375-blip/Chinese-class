@@ -2,7 +2,7 @@
 Reuses classroom identities, private SQLite, the existing local Agents and offline ASR.
 """
 from pathlib import Path
-import base64,json,re,secrets,sqlite3,subprocess,sys,tempfile,time,wave
+import base64,json,random,re,secrets,sqlite3,subprocess,sys,tempfile,time,wave
 from agent_service import AgentError
 from fixed_inquiry_service import FixedInquiryStore
 import scoring
@@ -199,21 +199,14 @@ CREATE TABLE IF NOT EXISTS n_audit(id INTEGER PRIMARY KEY,room TEXT,action TEXT,
   if not me or not me['done'] or self._team(d,identity):return False
   myrole=me['role'] or self._auto_role(me['label'])
   if myrole not in ('A','B'):return False
-  mynum=self._seat_number(me['label'])
-  if not mynum:return False
-  # 固定邻号配对：奇数配 n+1，偶数配 n-1；邻号不在或不可用就等待，绝不跳号。
-  wantnum=mynum+1 if mynum%2 else mynum-1
-  want='B' if mynum%2 else 'A'
   self._ensure_role(d,room,identity,myrole)
-  d.execute('UPDATE n_students SET role=role WHERE learner=?',(identity,))
   if self._team(d,identity):return False
   rows=d.execute('SELECT l.id,l.label,s.role FROM learners l LEFT JOIN n_students s ON s.learner=l.id WHERE l.room=? AND l.id!=? AND NOT EXISTS(SELECT 1 FROM n_teams t WHERE t.active=1 AND (t.a=l.id OR t.b=l.id))',(room,identity)).fetchall()
+  want='B' if myrole=='A' else 'A'
   pick=None
   for r in rows:
-   if self._seat_number(r['label'])!=wantnum:continue
    role=r['role'] or self._auto_role(r['label'])
-   if role!=want:continue
-   pick=r['id'];break
+   if role==want:pick=r['id'];break
   if not pick:return False
   self._ensure_role(d,room,pick,want)
   try:self._new_team(d,room,identity,pick) if myrole=='A' else self._new_team(d,room,pick,identity)
@@ -221,19 +214,14 @@ CREATE TABLE IF NOT EXISTS n_audit(id INTEGER PRIMARY KEY,room TEXT,action TEXT,
   return True
  def _auto_pair(self,d,room):
   rows=d.execute('SELECT l.id,l.label,s.role,s.done FROM learners l LEFT JOIN n_students s ON s.learner=l.id WHERE l.room=? AND NOT EXISTS(SELECT 1 FROM n_teams t WHERE t.active=1 AND (t.a=l.id OR t.b=l.id))',(room,)).fetchall()
-  bynum={}
+  a_list=[];b_list=[]
   for r in rows:
-   n=self._seat_number(r['label'])
-   if not n:continue
    role=r['role'] or self._auto_role(r['label'])
-   if role not in ('A','B'):continue
-   bynum.setdefault(n,[]).append((r['id'],role))
-  # 只配固定组：1-2、3-4 …… 29-30。缺号或已被占用的一律跳过，不跨号凑对。
-  for n in sorted(bynum):
-   if n%2==0:continue
-   a=next((i for i,role in bynum.get(n,[]) if role=='A' and not self._team(d,i)),None)
-   b=next((i for i,role in bynum.get(n+1,[]) if role=='B' and not self._team(d,i)),None)
-   if not a or not b:continue
+   if role=='A':a_list.append(r['id'])
+   elif role=='B':b_list.append(r['id'])
+  # 随机配对：A、B 两组各自打乱后两两组合，不按座号或邻号凑对。
+  random.shuffle(a_list);random.shuffle(b_list)
+  for a,b in zip(a_list,b_list):
    self._ensure_role(d,room,a,'A');self._ensure_role(d,room,b,'B')
    try:self._new_team(d,room,a,b)
    except AgentError:continue
