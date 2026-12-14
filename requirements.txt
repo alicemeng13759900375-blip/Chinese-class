@@ -1,0 +1,6 @@
+# 本服务运行时仅依赖 Python 标准库（http.server / sqlite3 / json / wave 等），
+# 无需强制安装第三方包。
+#
+# numpy 为可选加速：录音归一化在缺少 numpy 时自动回退到标准库 array 实现，
+# 因此线上环境可以不安装；如需更好的重采样性能再放开下一行：
+# numpy

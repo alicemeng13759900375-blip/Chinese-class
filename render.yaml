@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: chinese-class
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --host 0.0.0.0 --port $PORT
+    envVars:
+      # 教师后台登录口令，在 Render 后台手动填写，不写入代码仓库
+      - key: TEACHER_PASSWORD
+        sync: false
+      # 允许访问的 Host / Origin，可填 .onrender.com 或具体线上域名
+      - key: TEACH_ALLOWED_HOSTS
+        sync: false

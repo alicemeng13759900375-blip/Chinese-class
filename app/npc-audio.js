@@ -4,7 +4,9 @@ settings={enabled:settings?.enabled??true,volume:Math.min(1,Math.max(0,settings?
 const player=new Audio();player.id='npc-voice-player';player.hidden=true;player.preload='auto';document.body.append(player);
 let activated=false,generation=0,current=null,status='尚未播放',phase='idle';
 const seen=new Set();
-document.addEventListener('click',()=>{activated=true},{capture:true});
+let pending=false;
+const unlock=()=>{if(activated)return;activated=true;if(pending){pending=false;playCurrent()}};
+['pointerdown','keydown','touchstart'].forEach(t=>document.addEventListener(t,unlock,{capture:true}));
 function persist(){localStorage.setItem('family-npc-sound-v1',JSON.stringify(settings))}
 function paint(){
  const speaking=phase==='speech'&&!player.paused;
@@ -22,14 +24,14 @@ function playFile(src,kind,token,next){
  promise?.then(()=>{if(token===generation){status=kind==='speech'?'人物正在讲话，可跳过':'提示音播放中';paint()}}).catch(()=>{if(token===generation){phase='idle';status='点击重播启用声音，文字可继续学习';paint()}});
 }
 function playCurrent(cue=null){
- if(!current)return;stopNpcAudio();if(!settings.enabled)return;
- if(!activated){status='点重播启用声音，或静音继续';paint();return}
+ if(!current)return;pending=false;stopNpcAudio();if(!settings.enabled)return;
+ if(!activated){pending=true;status='点击页面任意位置即开始播放，也可点 ↻ 重播';paint();return}
  const token=generation,line=npcLines[current.lineId];
  const speak=()=>playFile(line.src,'speech',token);
  if(cue)playFile(`/app/audio/${cue}.wav`,'effect',token,speak);else speak();
 }
 export function soundPanel(){return `<div class="sound-panel"><button id="npc-sound-toggle" aria-pressed="${settings.enabled}">声音：${settings.enabled?'开':'关'}</button><label>音量<input id="npc-volume" type="range" min="0" max="100" value="${Math.round(settings.volume*100)}"></label><span id="npc-audio-status" aria-live="polite">${settings.enabled?'点重播启用声音，或静音继续':'已静音 · 文字反馈完整保留'}</span></div>`}
-export function voiceButtons(){return '<div class="voice-actions"><button id="npc-replay">↻ 重播语音</button><button id="npc-skip">跳过讲话</button><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'}
+export function voiceButtons(){return '<div class="voice-actions"><button id="npc-replay" class="icon-btn" title="重播语音" aria-label="重播语音">↻</button><button id="npc-skip">跳过</button><span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'}
 export function mountNpcAudio(lineId,key,cue=null){
  if(!npcLines[lineId])throw Error(`Missing NPC line: ${lineId}`);
  if(current&&current.lineId!==lineId)stopNpcAudio();

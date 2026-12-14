@@ -24,7 +24,7 @@ class AgentHTTP(unittest.TestCase):
   return self.request('POST','/api/agent/session',{'scope':{'group':'HTTP-unit-test','members':['test'],'learner':'test','preview':True}},token=admin)[1]
  def test_session_tokens_and_evidence(self):
   a=self.new();b=self.new();code,_=self.request('GET','/api/agent/session');self.assertEqual(code,401)
-  code,r=self.request('POST','/api/agent/chat',{'role':'mother','question':'您以前遇到过什么事？'},a['token']);self.assertEqual(code,200);self.assertEqual(r['clues'],['safety'])
+  code,r=self.request('POST','/api/agent/chat',{'role':'mother','question':'您以前遇到过什么事？'},a['token']);self.assertEqual(code,410)
   code,r=self.request('GET','/api/agent/session',token=b['token']);self.assertEqual(r['turns'],[])
  def test_cross_origin_and_oversized_requests(self):
   code,_=self.request('POST','/api/agent/session',{},headers={'Origin':'https://example.com'});self.assertEqual(code,403)
@@ -45,5 +45,5 @@ class AgentHTTP(unittest.TestCase):
   token=self.service.admin_login(self.service.password)['token'];code,r=self.request('GET','/api/speech-review/state',token=token);self.assertEqual(code,200);self.assertEqual(r['mode'],'audition-only')
   code,r=self.request('POST','/api/speech-review/analyze',{'text':'我已经长大了，想独立处理问题。'},token);self.assertEqual(code,200);self.assertTrue(r['matches'])
  def test_tts_cannot_read_arbitrary_text(self):
-  a=self.new();code,_=self.request('POST','/api/agent/tts',{'role':'mother','text':'arbitrary private data'},a['token']);self.assertEqual(code,403)
+  a=self.new();code,_=self.request('POST','/api/agent/tts',{'role':'mother','text':'arbitrary private data'},a['token']);self.assertEqual(code,410)
 if __name__=='__main__':unittest.main()

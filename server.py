@@ -4,9 +4,12 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import argparse
 import ipaddress
+import os
 import re
 import json
 import threading
+import time
+import traceback
 from agent_service import AgentService, AgentError
 from pairing_service import PairingService
 from negotiation_service import NegotiationService,CardConflict
@@ -14,6 +17,36 @@ from speech_review_service import SpeechReviewService
 _AGENT_LOCK=threading.RLock()
 
 ROOT = Path(__file__).resolve().parent
+
+def log_backend_error(context):
+    try:
+        logdir = ROOT / 'private_assets'
+        logdir.mkdir(parents=True, exist_ok=True)
+        with open(logdir / 'backend-error.log', 'a', encoding='utf-8') as f:
+            f.write('\n==== %s [%s] ====\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), context))
+            f.write(traceback.format_exc())
+    except Exception:
+        pass
+
+# 隧道/反代场景：用环境变量 TEACH_ALLOWED_HOSTS 追加允许的主机，逗号分隔。
+# 以 "." 开头表示后缀匹配（如 .trycloudflare.com、.ngrok-free.app），否则按完整域名精确匹配。
+EXTRA_HOSTS = [h.strip().lower() for h in os.environ.get('TEACH_ALLOWED_HOSTS', '').split(',') if h.strip()]
+
+def _host_allowed(host_header, base_hosts):
+    name = (host_header or '').split(':', 1)[0].strip().lower()
+    if not name:
+        return False
+    base_names = {b.split(':', 1)[0].lower() for b in base_hosts}
+    if name in base_names:
+        return True
+    for extra in EXTRA_HOSTS:
+        if extra.startswith('.'):
+            if name == extra[1:] or name.endswith(extra):
+                return True
+        elif name == extra:
+            return True
+    return False
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -29,13 +62,16 @@ class Handler(SimpleHTTPRequestHandler):
         host=self.server.server_address[0]
         hosts={f'{host}:{port}'}
         if ipaddress.ip_address(host).is_loopback:hosts|={f'127.0.0.1:{port}',f'localhost:{port}'}
-        if self.headers.get('Host') not in hosts:
+        if not _host_allowed(self.headers.get('Host',''), hosts):
             raise AgentError('访问地址不在当前服务器许可范围。',403)
         origin=self.headers.get('Origin')
-        if origin and origin not in {'http://'+h for h in hosts}:
-            raise AgentError('不接受其他网站的请求。',403)
+        if origin:
+            origin_host=urlsplit(origin).hostname or ''
+            if not _host_allowed(origin_host, hosts):
+                raise AgentError('不接受其他网站的请求。',403)
         size=int(self.headers.get('Content-Length','0'))
-        limit=28000000 if urlsplit(self.path).path=='/api/negotiation/voice' else 2200000
+        _p=urlsplit(self.path).path
+        limit=28000000 if _p in ('/api/negotiation/voice','/api/negotiation/asr') else 2200000
         if size<0 or size>limit:raise AgentError('请求太大。',413)
         try:return json.loads(self.rfile.read(size)) if size else {}
         except (ValueError,UnicodeError):raise AgentError('请求格式不正确。')
@@ -43,6 +79,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             data=self.api_request();path=urlsplit(self.path).path;service=self.agent()
             token=self.headers.get('Authorization','').removeprefix('Bearer ')
+            if path in ['/api/agent/chat','/api/agent/tts','/api/agent/asr','/api/agent/task'] or (path=='/api/agent/session' and self.command=='POST' and (data.get('scope') or {}).get('workflow')):raise AgentError('本章实时Agent已停用，请使用固定人物问答。',410)
             if path not in ('/api/agent/health','/api/agent/session','/api/agent/admin/login','/api/agent/admin'):
                 self.workflow().guard_agent(token,data.get('role'))
             elif path=='/api/agent/session' and self.command!='POST':self.workflow().guard_agent(token)
@@ -64,14 +101,17 @@ class Handler(SimpleHTTPRequestHandler):
             else:raise AgentError('接口不存在。',404)
             self.api_json(result)
         except AgentError as e:self.api_json({'error':e.message},e.status)
-        except Exception:self.api_json({'error':'本地服务发生错误，请切换固定剧情或重试。'},500)
+        except Exception:log_backend_error('agent');self.api_json({'error':'本地服务发生错误，请切换固定剧情或重试。'},500)
     def classroom_dispatch(self):
         try:
             data=self.api_request();path=urlsplit(self.path).path
             with _AGENT_LOCK:
                 if not hasattr(self.server,'pairing_service'):self.server.pairing_service=PairingService(ROOT)
             service=self.server.pairing_service;token=self.headers.get('Authorization','').removeprefix('Bearer ')
-            if self.command=='POST' and path=='/api/classroom/register':result=service.register(data)
+            if self.command=='GET' and path=='/api/classroom/preset-roster':
+                from urllib.parse import parse_qs
+                result=self.workflow().preset_roster(parse_qs(urlsplit(self.path).query).get('room',['FAMILY12'])[0])
+            elif self.command=='POST' and path=='/api/classroom/register':result=service.register(data)
             elif self.command=='POST' and path=='/api/classroom/progress':result=service.progress(token,data)
             elif self.command=='GET' and path=='/api/classroom/status':result=service.status(token)
             elif self.command=='POST' and path=='/api/classroom/join':
@@ -83,7 +123,7 @@ class Handler(SimpleHTTPRequestHandler):
             else:raise AgentError('共享组队接口不存在。',404)
             self.api_json(result)
         except AgentError as e:self.api_json({'error':e.message},e.status)
-        except Exception:self.api_json({'error':'共享组队操作失败，请刷新名单重试。'},500)
+        except Exception:log_backend_error('classroom');self.api_json({'error':'共享组队操作失败，请刷新名单重试。'},500)
     def workflow(self):
         # RLock permits lazy services to be initialized together without recursive deadlocks.
         with _AGENT_LOCK:
@@ -99,11 +139,17 @@ class Handler(SimpleHTTPRequestHandler):
             if self.command=='GET' and path=='state':result=service.state(token)
             elif self.command=='POST' and path=='video':result=service.video(token,data)
             elif self.command=='POST' and path=='role':result=service.choose_role(token,data)
+            elif self.command=='POST' and path=='inquiry-start':result=service.inquiry_start(token,data)
+            elif self.command=='POST' and path=='inquiry-complete':result=service.inquiry_complete(token,data)
             elif self.command=='POST' and path=='inquiry-done':result=service.finish_inquiry(token)
             elif self.command=='POST' and path=='consent':result=service.consent(token,data.get('value'))
             elif self.command=='POST' and path=='voice':result=service.voice(token,data)
+            elif self.command=='POST' and path=='message':result=service.message(token,data)
+            elif self.command=='POST' and path=='asr':result=service.asr(token,data)
+            elif self.command=='POST' and path=='observer-score':result=service.observer_score(data)
             elif self.command=='POST' and path=='voice-confirm':result=service.confirm_voice(token,data)
             elif self.command=='POST' and path=='round-done':result=service.ack_round(token,data)
+            elif self.command=='POST' and path=='prep-ready':result=service.prep_ready(token,data)
             elif self.command=='POST' and path=='card':result=service.save_card(token,data)
             elif self.command=='POST' and path=='card-confirm':result=service.confirm_card(token,data)
             elif self.command=='POST' and path=='card-submit':result=service.confirm_card(token,data,True)
@@ -113,8 +159,10 @@ class Handler(SimpleHTTPRequestHandler):
             else:raise AgentError('课堂接口不存在。',404)
             self.api_json(result)
         except CardConflict as e:self.api_json({'error':e.message,'card':e.card},409)
-        except AgentError as e:self.api_json({'error':e.message},e.status)
-        except Exception:self.api_json({'error':'课堂操作失败，请保留草稿并重试。'},500)
+        except AgentError as e:
+            if 'path' in locals() and path in ('voice','asr'):log_backend_error(f'{path}-reject[{e.status}] {e.message}')
+            self.api_json({'error':e.message},e.status)
+        except Exception:log_backend_error('negotiation');self.api_json({'error':'课堂操作失败，请保留草稿并重试。'},500)
     def do_POST(self):
         if urlsplit(self.path).path.startswith('/api/speech-review/'):
             self.speech_review_dispatch(); return
@@ -198,7 +246,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.api_json(result)
         except AgentError as e:self.api_json({'error':str(e)},e.status)
         except ValueError as e:self.api_json({'error':str(e)},400)
-        except Exception:self.api_json({'error':'语音审核暂不可用，正式教学语音不受影响。'},500)
+        except Exception:log_backend_error('speech-review');self.api_json({'error':'语音审核暂不可用，正式教学语音不受影响。'},500)
 
     def do_GET(self):
         if urlsplit(self.path).path.startswith('/api/speech-review/'):
@@ -214,7 +262,7 @@ class Handler(SimpleHTTPRequestHandler):
         if unquote(urlsplit(self.path).path).startswith('/videos/'):
             self.serve_video(); return
         path = unquote(urlsplit(self.path).path)
-        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.wav', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
+        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.wav', '.mp3', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
             self.send_error(404)
             return
         super().do_GET()
@@ -224,7 +272,7 @@ class Handler(SimpleHTTPRequestHandler):
         if unquote(urlsplit(self.path).path).startswith('/videos/'):
             self.serve_video(head=True); return
         path = unquote(urlsplit(self.path).path)
-        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.wav', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
+        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.wav', '.mp3', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
             self.send_error(404); return
         super().do_HEAD()
     def end_headers(self):
@@ -235,13 +283,13 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=8765)
-    parser.add_argument('--host', default='127.0.0.1',help='默认仅本机；局域网演示可显式指定本机私网IPv4，禁止公网及0.0.0.0')
+    parser.add_argument('--port', type=int, default=int(os.environ.get('PORT', '8765')))
+    parser.add_argument('--host', default=os.environ.get('HOST', '127.0.0.1'),help='默认仅本机；局域网演示可显式指定本机私网IPv4；云平台用 0.0.0.0。')
     args = parser.parse_args()
     try:
         host=ipaddress.ip_address(args.host)
-        if host.version!=4 or host.is_unspecified or not (host.is_loopback or host.is_private):raise ValueError()
-    except ValueError:raise SystemExit('只允许明确的本机或私网IPv4地址，不接受公网、0.0.0.0或主机名。')
+        if host.version!=4 or not (host.is_loopback or host.is_private or host.is_unspecified):raise ValueError()
+    except ValueError:raise SystemExit('只允许本机/私网IPv4或 0.0.0.0，不接受主机名。')
     try:
         server = ThreadingHTTPServer((args.host, args.port), Handler)
     except OSError as error:

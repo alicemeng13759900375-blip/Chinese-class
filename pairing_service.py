@@ -10,9 +10,9 @@ class PairingService:
  def __init__(self,root):
   self.root=Path(root);private=self.root/'private_assets/classroom';private.mkdir(parents=True,exist_ok=True);private.chmod(0o700);self.path=private/'pairing.sqlite'
   # Read assessment identifiers from the existing game instead of duplicating its question content.
-  source=(self.root/'app/game-content.js').read_text()
+  source=(self.root/'app/game-content.js').read_text(encoding='utf-8')
   self.version=int(re.search(r'GAME_VERSION=(\d+)',source)[1]);self.tasks=re.findall(r"\{id:'([msd]\d+)'",source)
-  if len(self.tasks)!=11:raise RuntimeError('Review assessment identifiers changed; review the sync adapter.')
+  if len(self.tasks)!=10:raise RuntimeError('Review assessment identifiers changed; review the sync adapter.')
   with self.db() as db:
    db.executescript('''CREATE TABLE IF NOT EXISTS learners(id TEXT PRIMARY KEY,token_hash TEXT NOT NULL,label TEXT NOT NULL,room TEXT NOT NULL,passed INTEGER NOT NULL DEFAULT 0,solved INTEGER NOT NULL DEFAULT 0,updated REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS teams(id TEXT PRIMARY KEY,room TEXT NOT NULL,code TEXT NOT NULL,invited TEXT UNIQUE,story TEXT NOT NULL DEFAULT '{}',audio_receipt TEXT,created REAL NOT NULL,UNIQUE(room,code));

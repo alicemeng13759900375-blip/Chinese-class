@@ -1,34 +1,21 @@
-import unittest,json,hashlib,wave,struct
+import unittest,json,hashlib,wave
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def generated():return json.loads((ROOT/'app/story-data.js').read_text().split('export const chapter=',1)[1].rstrip().removesuffix(';'))
 class StoryAssets(unittest.TestCase):
- def test_voice_text_integrity(self):
-  c=generated();source=json.loads((ROOT/'app/story.json').read_text())
-  pairs=[(l,source['nodes'][k]['lines'][i]) for k,n in c['nodes'].items() for i,l in enumerate(n['lines'])]+[(l,source['narrations'][k]) for k,l in c['narrations'].items()]
-  self.assertEqual(len(pairs),11)
-  self.assertEqual(len({c['voices'][k] for k in ['mother','daughter','narrator']}),3)
-  for line,original in pairs:
-   self.assertEqual(line['text'],original['text'])
-   digest=hashlib.sha256((c['voices'][line['speaker']]+str(c['rate'])+line['text']).encode()).hexdigest()[:10]
-   self.assertIn(digest,line['audio'])
-   with wave.open(str(ROOT/line['audio'].lstrip('/'))) as f:
-    samples=struct.unpack('<'+'h'*(f.getnframes()*f.getnchannels()),f.readframes(f.getnframes()))
-    self.assertGreater(f.getnframes()/f.getframerate(),1);self.assertGreater(max(map(abs,samples)),100)
- def test_exact_narration_and_timed_captions(self):
-  c=generated()
-  self.assertEqual(c['narrations']['before']['text'],'假期快到了。大学生小雨想一个人去杭州旅行两天。周五晚上，她兴冲冲地把这个想法告诉妈妈。没想到，两个人很快就吵了起来。这场争吵到底是怎么回事？让我们一起看看。')
-  self.assertEqual(c['narrations']['after']['text'],'刚才的争吵让母女俩都很难过。作为调解员，你需要进一步了解她们的想法。你想先和谁聊一聊？')
-  for l in c['narrations'].values():
-   self.assertEqual(''.join(t['text'] for t in l['captions']),l['text']);end=0
-   for t in l['captions']:self.assertGreaterEqual(t['start'],end);self.assertGreater(t['end'],t['start']);end=t['end']
-   with wave.open(str(ROOT/l['audio'].lstrip('/'))) as f:self.assertGreaterEqual(f.getnframes()/f.getframerate(),end)
- def test_new_script_scope_and_privacy(self):
-  c=generated();self.assertEqual(c['required'],['safety','independence']);self.assertEqual(len(c['boardSections']),3)
-  self.assertIn('手机没电',c['nodes']['safety']['lines'][1]['text'])
-  self.assertIn('住在哪里还没最后决定',c['nodes']['preparation']['lines'][1]['text'])
-  self.assertEqual(len(c['nodes']['conversation']['lines']),3)
-  self.assertTrue(all('/app/assets/vn-' in v['portrait'] for v in c['characters'].values()))
-  for n in c['nodes'].values():
-   for l in n['lines']:self.assertIn('用户提供',l['source'])
-if __name__=='__main__':unittest.main()
+ def test_fixed_voice_text_integrity_and_model_voices(self):
+  cfg=json.loads((ROOT/'app/fixed-inquiry.json').read_text());manifest=json.loads((ROOT/'app/audio/fixed-inquiry/manifest.json').read_text());self.assertEqual(len(manifest),10)
+  expected={q['id']:q['answer'] for c in cfg['characters'].values() for q in c['questions']};expected.update({n['id']:n['text'] for n in cfg['narrations'].values()})
+  for m in manifest:
+   self.assertEqual(m['text'],expected[m['id']]);f=ROOT/m['audio'].lstrip('/');self.assertEqual(hashlib.sha256(f.read_bytes()).hexdigest(),m['sha256'])
+   with wave.open(str(f)) as w:self.assertEqual(w.getframerate(),24000);self.assertGreater(w.getnframes(),24000)
+  self.assertEqual(len({m['voice'] for m in manifest}),3)
+ def test_current_narration_and_video_source(self):
+  c=generated();self.assertEqual(c['video'],'/videos/travel-alone.mp4');self.assertAlmostEqual(c['videoDuration'],15.072,places=2)
+  self.assertEqual(c['narrations']['after']['text'],'母女俩不欢而散。你已经知道她们为什么争吵，但事情似乎没有这么简单。作为家庭调解员，你想先和谁聊一聊？')
+  self.assertNotIn('杭州',c['narrations']['before']['text']);self.assertNotIn('手机没电',json.dumps(c,ensure_ascii=False));self.assertTrue((ROOT/'public/videos/travel-alone-cartoon.mp4').exists())
+  for n in c['narrations'].values():self.assertEqual(''.join(t['text'] for t in n['captions']),n['text'])
+ def test_eight_authored_questions_are_not_video_facts(self):
+  c=generated();self.assertEqual(len(c['nodes']),8);self.assertEqual(len(c['knownFacts']),4)
+  for role in ['mother','daughter']:self.assertEqual(sum(n['role']==role for n in c['nodes'].values()),4)
+  for node in c['nodes'].values():self.assertIn('不是原视频事实或教材原文',node['lines'][1]['source'])

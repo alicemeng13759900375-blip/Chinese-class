@@ -251,6 +251,9 @@ input:disabled, select:disabled, textarea:disabled { background-color: #f0ecdf; 
 .quest-stop { background: #f0eadb; border-color: var(--sand); }
 .quest-stop.now { background: #e9eedf; border-color: #8da47a; }
 .quest-stop.won { background: #f5e8c8; border-color: #c5a867; }
+button.quest-stop { font: inherit; text-align: inherit; width: auto; cursor: pointer; }
+button.quest-stop.won:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #b99b4a33; border-color: #b8974f; }
+button.quest-stop:focus-visible { outline: 2px solid #8da47a; outline-offset: 2px; }
 .vn-tools button, .vn-sound button, .voice-actions button, .npc-audio-controls button { background: #fffcf6; border-color: #decfaf; color: var(--ink); }
 .vn-choices button { background: var(--surface); border-color: #decfaf; }
 .vn-choices button:hover:not(:disabled) { background: #f8efdb; border-color: #c5ad7f; }
@@ -280,3 +283,108 @@ input:disabled, select:disabled, textarea:disabled { background-color: #f0ecdf; 
 #learner-entry button { flex:0 0 auto; min-height:49px; }
 .game-view .learnerbar { display:none; }
 @media(max-width:760px){.learnerbar #learner-entry { gap:12px; }#learner-entry label, #learner-entry button { flex-basis:100%; width:100%; }}
+
+/* ===== 阅读字号放大覆盖层（2026-11-22）：整体明显上调，辅助字号层级适当收拢精简 ===== */
+:root { font-size: 22px; line-height: 1.8; }
+body, button, input, select, textarea, dialog { font-size: 20px; }
+h1 { font-size: clamp(32px, 3.4vw, 46px); }
+h2 { font-size: 30px; line-height: 1.5; }
+h3 { font-size: 24px; }
+
+/* 正文、对话与人物回复 */
+.speech p, .agent-reply, .clue-card p, .board-section p,
+.vn-line, .fixed-answer, .agent-dialogue .vn-line, #agent-select-caption {
+  font-size: 21px; line-height: 1.9;
+}
+.narration-caption { font-size: 24px; line-height: 1.9; }
+
+/* 选项、词条、反馈与列表 */
+.quest-feedback p, .sentence-slots button, .word-bank button,
+.observer-feedback, .observer-expression p, .observer-rule strong,
+.suspect-cards button, .neg-round-track li, .clue-dialog,
+.agent-turn p, .clue-card, .board-section { font-size: 20px; line-height: 1.85; }
+.gift-token, .choice-tiles button { font-size: 22px; }
+table { font-size: 20px; }
+th { font-size: 18px; }
+
+/* 按钮与导航 */
+button, .neg-teacher-tabs button, .observer-toolbar button,
+.sound-panel button, .voice-actions button, nav button { font-size: 19px; }
+
+/* 辅助标签：层级收拢为一档，避免大小字过多 */
+.small, small, .eyebrow, footer, .learnerbar label, .module-status,
+.quest-back, .quest-stop small, .npc-party>div, .speech strong, .arena-top,
+.game-instruction, .case-number, .quest-hint, .asset-note, .badge-shelf span,
+.vn-sound, .vn-sound button, .vn-speaker, .vn-revisit, .board-empty,
+.teacher-node-preview p, .observer-brand p, .observer-toolbar label,
+.observer-chapter-pill, .observer-statusline>span, .observer-statusline p,
+.observer-scene-label, .observer-count, .observer-route, .observer-track small,
+.observer-rules summary, .observer-task, .observer-words .small,
+.observer-words span:not(.small), .observer-expression>strong,
+.observer-prototype-note, .observer-source, #observer-image-status,
+.observer-view footer, .observer-panel .eyebrow, .brand span, .notice, .tag {
+  font-size: 16px; line-height: 1.7;
+}
+.quest-stop strong, .observer-track strong, .observer-panel h2 small { font-size: 17px; }
+.observer-panel h2 { font-size: 27px; }
+.clue-dialog h2 { font-size: 29px; }
+
+@media (max-width: 760px) {
+  :root { font-size: 20px; line-height: 1.85; }
+  body, button, input, select, textarea { font-size: 18px; }
+  h1, .game-title h1, .neg-root h1 { font-size: 30px; }
+  h2, .neg-root h2 { font-size: 26px; }
+  h3 { font-size: 22px; }
+  .speech p, .clue-card p, .board-section p, .vn-line, .fixed-answer { font-size: 19px; }
+  .gift-token, .choice-tiles button { font-size: 20px; }
+  table { font-size: 18px; }
+}
+
+/* 重播 / 跳过等辅助语音按钮：低调缩小，不喧宾夺主 */
+.voice-actions button,
+#fixed-intro-replay, #fixed-replay,
+#agent-replay, #agent-skip,
+#story-replay, #story-skip {
+  font-size: 13px;
+  min-height: 0;
+  padding: 5px 11px;
+  font-weight: 500;
+  background: #fffdf7;
+  border-color: #ddd6c2;
+  color: #6b7a68;
+  box-shadow: none;
+}
+.voice-actions { margin-top: 8px; gap: 6px; }
+
+/* 图标型重播/喇叭小按钮：方形、低调、不撑大布局 */
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  background: #fffdf7;
+  border-color: #ddd6c2;
+  color: #6b7a68;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.icon-btn:hover { background: #f3f0e4; }
+.voice-actions .icon-btn { min-height: 0; width: 34px; height: 34px; padding: 0; }
+.voice-actions button:not(.icon-btn) { min-height: 0; }
+.prologue-narration .icon-btn { margin-left: 6px; vertical-align: middle; }
+
+/* 快速模式首页：两张卡片铺满可用宽度 */
+body.home-wide #app main { max-width: none; width: 100%; }
+body.home-wide #app .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+body.home-wide #app .cards > .card { padding: 34px 36px; }
+body.home-wide #app .cards > .card h2 { font-size: 34px; line-height: 1.45; }
+body.home-wide #app .cards > .card p { font-size: 19px; line-height: 1.85; }
+@media (max-width: 760px) {
+  body.home-wide #app .cards { grid-template-columns: 1fr; gap: 20px; }
+  body.home-wide #app .cards > .card { padding: 26px 24px; }
+  body.home-wide #app .cards > .card h2 { font-size: 28px; }
+}

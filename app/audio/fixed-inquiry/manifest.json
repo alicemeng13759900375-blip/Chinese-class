@@ -1,0 +1,162 @@
+[
+  {
+    "id": "mother-1",
+    "text": "她以前没有一个人去外地旅行过。我不知道她能不能照顾好自己，要是路上遇到意外，我又不在她身边，怎么办呢？",
+    "audio": "/app/audio/fixed-inquiry/mother-1-7f19b168e6.wav",
+    "voice": "Serena",
+    "engine": "qwen",
+    "duration": 10.08,
+    "sha256": "c657506979576c7a01bb8087b1e7fad008ab4b3341a40dbce7378e176d3de621",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "他以前没有一个人去外地旅行过，我不知道他能不能照顾好自己。要是路上遇到意外，我又不在他身边怎么办呢？",
+    "human_review": "pending"
+  },
+  {
+    "id": "mother-2",
+    "text": "她要一个人出去旅行，却一直没有告诉我。我今天看到行程单才知道这件事。我觉得这么大的事情，她至少应该提前跟我说一声。",
+    "audio": "/app/audio/fixed-inquiry/mother-2-293e1ca449.wav",
+    "voice": "Serena",
+    "engine": "qwen",
+    "duration": 11.36,
+    "sha256": "250a63971e801c8e91d886b454293db25854e1f998c86c11844a1803e7b412e4",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "他要一个人出去旅行，却一直没有告诉我。我今天看到行程单才知道这件事。我觉得这么大的事情，他至少应该提前跟我说一声。",
+    "human_review": "pending"
+  },
+  {
+    "id": "mother-3",
+    "text": "平时她可以自己安排学习和生活，我知道她已经长大了。但是一个人去陌生的地方，跟平时上学不一样，我还是有点不放心。",
+    "audio": "/app/audio/fixed-inquiry/mother-3-b9b1c289d0.wav",
+    "voice": "Serena",
+    "engine": "qwen",
+    "duration": 9.68,
+    "sha256": "643b6858f41980fcca4a594bb985360e8a010f79b1112ae373994960f3bf6f92",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "平时他可以自己安排学习和生活。我知道他已经长大了，但是一个人去陌生的地方跟平时上学不一样，我还是有点不放心。",
+    "human_review": "pending"
+  },
+  {
+    "id": "mother-4",
+    "text": "有时候她有自己的想法，可是我多问几句，她就不高兴了。我也不知道怎么跟她好好说话。今天我们俩都太激动了。",
+    "audio": "/app/audio/fixed-inquiry/mother-4-af2269a5a1.wav",
+    "voice": "Serena",
+    "engine": "qwen",
+    "duration": 10.0,
+    "sha256": "57159d2ce07d06f0e909784f78882990a71132d97a6dea70af86f86f0949d199",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "有时候他有自己的想法，可是我多问几句，他就不高兴了，我也不知道怎么跟他好好说话。今天我们俩都太激动了。",
+    "human_review": "pending"
+  },
+  {
+    "id": "daughter-1",
+    "text": "以前旅行的时候，很多事情都是爸爸妈妈或者朋友安排好的。这次我想自己做决定，也想看看能不能独立处理问题。",
+    "audio": "/app/audio/fixed-inquiry/daughter-1-180ec006cb.wav",
+    "voice": "Vivian",
+    "engine": "qwen",
+    "duration": 12.8,
+    "sha256": "2d3326381aab519f9bcb4658431698df9e335db92f8b26d0fa5c19a4825e3e5b",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "以前旅行的时候，很多事情都是爸爸妈妈或者朋友安排好的。这次我想自己做决定，也想看看能不能独立处理问题。",
+    "human_review": "pending"
+  },
+  {
+    "id": "daughter-2",
+    "text": "我怕妈妈一听就不同意，所以想先把旅行计划做好，再告诉她。没想到她先看到了行程单。",
+    "audio": "/app/audio/fixed-inquiry/daughter-2-3a2714876d.wav",
+    "voice": "Vivian",
+    "engine": "qwen",
+    "duration": 9.2,
+    "sha256": "02122722abb2be9c53f8ecb5b4c8d5f68b46305a902ea031dc3f9100ebf5da01",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "我怕妈妈一听就不同意，所以想先把旅行计划做好，再告诉他，没想到她先看到了行程单。",
+    "human_review": "pending"
+  },
+  {
+    "id": "daughter-3",
+    "text": "我查过高铁的时间，也找了一些想去的景点。不过酒店还没有订好，有些事情还需要再安排。",
+    "audio": "/app/audio/fixed-inquiry/daughter-3-31e53ecd49.wav",
+    "voice": "Vivian",
+    "engine": "qwen",
+    "duration": 9.52,
+    "sha256": "66dcdb82053c50fdec715dcddefb052ee8ff0dbda500588bd74b1bb3614bcb44",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "我查过高铁的时间，也找了一些想去的景点，不过酒店还没有定好，有些事情还需要再安排。",
+    "human_review": "pending"
+  },
+  {
+    "id": "daughter-4",
+    "text": "我还没来得及告诉她我的计划，她就说不行。我觉得她根本不相信我。我知道她是担心我，但我真的希望她能听听我的想法。",
+    "audio": "/app/audio/fixed-inquiry/daughter-4-2447312959.wav",
+    "voice": "Vivian",
+    "engine": "qwen",
+    "duration": 11.76,
+    "sha256": "8c11eea2e763d7d2b5670c92c69a2fe86a7237679631bdf10d8a66f68da14bb5",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "我还没来得及告诉他我的计划，他就说不行，我觉得他根本不相信我，我知道他是担心我，但我真的希望他能听听我的想法。",
+    "human_review": "pending"
+  },
+  {
+    "id": "fixed-before",
+    "text": "女儿正在收拾旅行背包，妈妈走了过来。她们为什么会争吵？请先看一段视频。",
+    "audio": "/app/audio/fixed-inquiry/fixed-before-9a9f1bf387.wav",
+    "voice": "Uncle_Fu",
+    "engine": "qwen",
+    "duration": 8.64,
+    "sha256": "cf4ec32d174de4244b60a0bb1ef4abfb982c19b98648753c443d48e33ee9dad6",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "女儿正在收拾旅行背包，妈妈走了过来，他们为什么会争吵？请先看一段视频。",
+    "human_review": "pending"
+  },
+  {
+    "id": "fixed-after",
+    "text": "母女俩不欢而散。你已经知道她们为什么争吵，但事情似乎没有这么简单。作为家庭调解员，你想先和谁聊一聊？",
+    "audio": "/app/audio/fixed-inquiry/fixed-after-e89d6fd458.wav",
+    "voice": "Uncle_Fu",
+    "engine": "qwen",
+    "duration": 16.24,
+    "sha256": "4f97864b0fa2a59380e4740de62f7edb69d863646ae66fd4a5fbe7fb3e856f88",
+    "source": {
+      "repo": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+      "revision": "049ef77fe8816b536193c0c25f9a214d17921282",
+      "downloaded": 1794269768.7533739
+    },
+    "asr_text": "母女俩不欢而散，你已经知道他们为什么争吵，但事情似乎没有这么简单。作为家庭调解员，你想先和谁聊一聊？",
+    "human_review": "pending"
+  }
+]

@@ -30,3 +30,5 @@ export function enterLearner(value){
  const id=crypto.randomUUID(),all=learners();all[id]={id,...identity,review:freshGame(),mediation:null,homeworkStarted:false,homeworkDone:false};
  localStorage.setItem(KEY,JSON.stringify(all));localStorage.setItem(ACTIVE,id);sessionStorage.setItem(ACTIVE,id);queueLearnerSync();return {id,created:true};
 }
+
+export const PRESET_ROSTER=Array.from({length:30},(_,i)=>({id:`preset-${i+1}`,name:String(i+1),studentNumber:String(i+1),label:`${i+1} ${i+1}`}));

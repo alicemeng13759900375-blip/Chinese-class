@@ -7,18 +7,18 @@ class SpeechReviewService:
  def __init__(self,root,agents):
   self.root=Path(root);self.agents=agents;self.private=self.root/'private_assets/speech-review';self.private.mkdir(parents=True,exist_ok=True);self.private.chmod(0o700);self.lock=threading.RLock();self.pool=concurrent.futures.ThreadPoolExecutor(max_workers=1);self.jobs={}
  def auth(self,token):self.agents.require_admin(token)
- def config(self):return json.loads((self.root/'config/speech-audition.json').read_text())
+ def config(self):return json.loads((self.root/'config/speech-audition.json').read_text(encoding='utf-8'))
  def rules(self):
-  p=self.private/'pronunciation-overrides.json';return json.loads(p.read_text()) if p.exists() else {**json.loads((self.root/'config/pronunciation.json').read_text()),'revision':0}
+  p=self.private/'pronunciation-overrides.json';return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {**json.loads((self.root/'config/pronunciation.json').read_text(encoding='utf-8')),'revision':0}
  def write(self,path,value):
-  temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value,ensure_ascii=False,indent=2));temp.chmod(0o600);os.replace(temp,path)
+  temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8');temp.chmod(0o600);os.replace(temp,path)
  def approvals(self):
-  p=self.private/'approvals.json';return json.loads(p.read_text()) if p.exists() else {}
+  p=self.private/'approvals.json';return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
  def state(self,token):
   self.auth(token);rules=self.rules();cfg=self.config();h=plan('中文语音审核',rules['rules'])['rules_hash'];approved=self.approvals();clips=[]
   for path in sorted((self.private/'audio').glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:200]:
    try:
-    item=json.loads(path.read_text())
+    item=json.loads(path.read_text(encoding='utf-8'))
     if item.get('engine')=='kokoro_controlled' and item.get('pipeline_version',0)<3:continue
     a=approved.get(item['id']);item['approval']=a;item['approval_current']=bool(a and item['prepared']['rules_hash']==h);clips.append(item)
    except (ValueError,KeyError):continue
@@ -57,7 +57,7 @@ class SpeechReviewService:
   directory=self.private/'jobs';directory.mkdir(exist_ok=True);directory.chmod(0o700);source=directory/(id+'.json');out=directory/(id+'-result.json');log=directory/(id+'.log');self.write(source,request);job=self.jobs[id];job['status']='running'
   try:
    with log.open('w') as stream:subprocess.run([str(self.root/'private_assets/runtime/tts-env/bin/python'),str(self.root/'scripts/generate-speech-samples.py'),str(source),str(out)],stdout=stream,stderr=stream,timeout=240,check=True)
-   result=json.loads(out.read_text())['results'][0]
+   result=json.loads(out.read_text(encoding='utf-8'))['results'][0]
    if 'error' in result:raise ValueError(result['error'])
    job.update(status='done',clip=result['id'],finished=time.time())
   except Exception as e:job.update(status='error',error=str(e)[:500],finished=time.time())
@@ -68,7 +68,7 @@ class SpeechReviewService:
   if not p.is_file():raise AgentError('试听文件不存在。',404)
   return p.read_bytes()
  def approve(self,token,data):
-  self.auth(token);id=data.get('id');self.audio(token,id);metadata=json.loads((self.private/'audio'/(id+'.json')).read_text())
+  self.auth(token);id=data.get('id');self.audio(token,id);metadata=json.loads((self.private/'audio'/(id+'.json')).read_text(encoding='utf-8'))
   if metadata.get('engine')=='kokoro_controlled' and metadata.get('pipeline_version',0)<3:raise AgentError('旧前端试听版本已失效，请重新生成。',409)
   if metadata['prepared']['rules_hash']!=plan(metadata['sample']['text'],self.rules()['rules'])['rules_hash']:raise AgentError('发音词典已有更新，请重新生成最新版本后试听。',409)
   checks=data.get('checks') or {}
@@ -78,7 +78,7 @@ class SpeechReviewService:
    values=self.approvals();values[id]={'at':time.time(),'checks':checks,'notes':str(data.get('notes',''))[:1000],'audio_sha256':hashlib.sha256(self.audio(token,id)).hexdigest(),'rules_hash':metadata['prepared']['rules_hash'],'activation':'not-activated'};self.write(self.private/'approvals.json',values)
    folder=self.private/'approved';folder.mkdir(exist_ok=True);folder.chmod(0o700);shutil.copy2(self.private/'audio'/(id+'.wav'),folder/(id+'.wav'));(folder/(id+'.wav')).chmod(0o600)
    # Pin teacher-confirmed context readings for future configuration regression checks.
-   fixtures=self.private/'pronunciation-regressions.json';cases=json.loads(fixtures.read_text()) if fixtures.exists() else {}
+   fixtures=self.private/'pronunciation-regressions.json';cases=json.loads(fixtures.read_text(encoding='utf-8')) if fixtures.exists() else {}
    cases[id]={'text':metadata['sample']['text'],'expected':{r['phrase']:r['pinyin'] for r in metadata['prepared']['matches']},'rules_hash':metadata['prepared']['rules_hash'],'voice':metadata['voice'],'engine':metadata['engine'],'audio_sha256':values[id]['audio_sha256']}
    self.write(fixtures,cases)
   return {'saved':True,'approval':values[id],'notice':'已保存确认的试听版本，未替换正式语音。'}

@@ -11,10 +11,10 @@ class AgentError(Exception):
 class AgentService:
  def __init__(self,root):
   self.root=Path(root);self.private=self.root/'private_assets/agents';self.private.mkdir(parents=True,exist_ok=True);self.private.chmod(0o700)
-  self.config=json.loads((self.root/'config/agents.json').read_text());self.slots=threading.BoundedSemaphore(self.config.get('max_parallel',2));self.tts_slots=threading.BoundedSemaphore(2);self.asr_slots=threading.BoundedSemaphore(1);self.locks={};self.lock=threading.Lock();self.admin_tokens={}
+  self.config=json.loads((self.root/'config/agents.json').read_text(encoding='utf-8'));self.slots=threading.BoundedSemaphore(self.config.get('max_parallel',2));self.tts_slots=threading.BoundedSemaphore(2);self.asr_slots=threading.BoundedSemaphore(1);self.locks={};self.lock=threading.Lock();self.admin_tokens={}
   password=self.private/'teacher-password.txt'
-  if not password.exists():password.write_text(secrets.token_urlsafe(18));password.chmod(0o600)
-  self.password=password.read_text().strip();self.dbfile=self.private/'sessions.sqlite'
+  if not password.exists():password.write_text(secrets.token_urlsafe(18),encoding='utf-8');password.chmod(0o600)
+  self.password=os.environ.get('TEACHER_PASSWORD','').strip() or password.read_text(encoding='utf-8').strip();self.dbfile=self.private/'sessions.sqlite'
   with self.db() as d:
    d.executescript('CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,token_hash TEXT,scope TEXT,created REAL,updated REAL,consent INTEGER DEFAULT 0,completed INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY,sid TEXT,role TEXT,question TEXT,reply TEXT,source TEXT,model TEXT,facts TEXT,created REAL,elapsed REAL);')
    d.execute('DELETE FROM turns WHERE sid IN (SELECT id FROM sessions WHERE updated<?)',(time.time()-604800,));d.execute('DELETE FROM sessions WHERE updated<?',(time.time()-604800,))

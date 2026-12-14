@@ -1,19 +1,19 @@
 {
   "id": "travel-alone",
-  "version": 2,
+  "version": 3,
   "title": "第一章：一个人的旅行",
-  "intro": "假期将近，小雨想独自去杭州旅行两天。先观看母女的分歧，再通过追问了解背后的原因。核心调查约2—3分钟。",
-  "note": "本章为教学新编的虚构情境。旁白和追问采用教师提供剧本，不是教材原文；不代表全部中国家庭。",
-  "video": "/videos/travel-alone-cartoon.mp4",
-  "poster": "/videos/travel-alone-cartoon-poster.png",
+  "intro": "女儿准备独自旅行，妈妈反对。请先看视频，再了解双方的想法。",
+  "note": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+  "video": "/videos/travel-alone.mp4",
+  "poster": "/videos/travel-alone-new-poster.png",
   "background": "/app/assets/story-room.png",
   "voices": {
-    "mother": "Flo (中文（中国大陆）)",
-    "daughter": "Tingting",
-    "narrator": "Reed (中文（中国大陆）)",
-    "investigator": "Reed (中文（中国大陆）)"
+    "mother": "Serena",
+    "daughter": "Vivian",
+    "narrator": "Uncle_Fu",
+    "investigator": "Uncle_Fu"
   },
-  "rate": 175,
+  "rate": 0,
   "characters": {
     "mother": {
       "name": "妈妈",
@@ -24,104 +24,189 @@
       "portrait": "/app/assets/vn-daughter.png"
     }
   },
-  "required": [
-    "safety",
-    "independence"
-  ],
+  "required": [],
   "nodes": {
-    "safety": {
-      "letter": "A",
-      "choice": "妈妈为什么这么担心？",
-      "clue": "safety",
-      "required": true,
-      "requires": [],
-      "lines": [
-        {
-          "id": "safety-question",
-          "speaker": "investigator",
-          "text": "阿姨，您以前是不是遇到过什么事，所以特别担心她？",
-          "source": "用户提供的教学新编追问原句"
-        },
-        {
-          "id": "safety-answer-1",
-          "speaker": "mother",
-          "text": "去年她跟同学去外地参加活动，晚上一直联系不上。我特别着急，后来才知道她的手机没电了。从那以后，我就不太放心她出远门。",
-          "source": "用户提供的教学新编补充剧情原句"
-        }
-      ]
-    },
-    "independence": {
-      "letter": "B",
-      "choice": "女儿为什么特别想自己去？",
-      "clue": "independence",
-      "required": true,
-      "requires": [],
-      "lines": [
-        {
-          "id": "independence-question",
-          "speaker": "investigator",
-          "text": "小雨，你为什么这么想一个人旅行？跟朋友一起去不行吗？",
-          "source": "用户提供的教学新编追问原句"
-        },
-        {
-          "id": "independence-answer-1",
-          "speaker": "daughter",
-          "text": "以前出去玩，很多事情都是别人安排好的。我想试试自己做决定，也想知道遇到问题时，我能不能独立处理。",
-          "source": "用户提供的教学新编补充剧情原句"
-        }
-      ]
-    },
-    "preparation": {
-      "letter": "C",
-      "choice": "女儿为旅行做了哪些准备？",
-      "clue": "preparation",
+    "mother-1": {
+      "letter": "1",
+      "choice": "您最担心女儿遇到什么问题？",
+      "clue": "mother-1",
       "required": false,
-      "requires": [
-        "safety",
-        "independence"
-      ],
+      "requires": [],
+      "role": "mother",
       "lines": [
         {
-          "id": "preparation-question",
+          "id": "mother-1-question",
           "speaker": "investigator",
-          "text": "你已经开始做旅行计划了吗？现在准备得怎么样？",
-          "source": "用户提供的教学新编追问原句"
+          "text": "您最担心女儿遇到什么问题？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
         },
         {
-          "id": "preparation-answer-1",
-          "speaker": "daughter",
-          "text": "我查过高铁的时间，也看了杭州的一些景点。不过，住在哪里还没最后决定。我觉得自己可以慢慢安排好。",
-          "source": "用户提供的教学新编补充剧情原句"
+          "id": "mother-1-answer",
+          "speaker": "mother",
+          "text": "她以前没有一个人去外地旅行过。我不知道她能不能照顾好自己，要是路上遇到意外，我又不在她身边，怎么办呢？",
+          "audio": "/app/audio/edge/fixed-inquiry/mother-1.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
         }
       ]
     },
-    "conversation": {
-      "letter": "D",
-      "choice": "母女平时是怎么沟通的？",
-      "clue": "conversation",
+    "mother-2": {
+      "letter": "2",
+      "choice": "除了担心安全，您为什么这么生气？",
+      "clue": "mother-2",
       "required": false,
-      "requires": [
-        "safety",
-        "independence"
-      ],
+      "requires": [],
+      "role": "mother",
       "lines": [
         {
-          "id": "conversation-question",
+          "id": "mother-2-question",
           "speaker": "investigator",
-          "text": "你们平时遇到不同意见，也会像今天这样吵架吗？",
-          "source": "用户提供的教学新编追问原句"
+          "text": "除了担心安全，您为什么这么生气？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
         },
         {
-          "id": "conversation-answer-1",
-          "speaker": "daughter",
-          "text": "有时候我还没说完，妈妈就说不行。我一生气，也不想继续解释了。",
-          "source": "用户提供的教学新编补充剧情原句"
-        },
-        {
-          "id": "conversation-answer-2",
+          "id": "mother-2-answer",
           "speaker": "mother",
-          "text": "我想多问几句，她就觉得我不相信她。我们说着说着，声音就越来越大。",
-          "source": "用户提供的教学新编补充剧情原句"
+          "text": "她要一个人出去旅行，却一直没有告诉我。我今天看到行程单才知道这件事。我觉得这么大的事情，她至少应该提前跟我说一声。",
+          "audio": "/app/audio/edge/fixed-inquiry/mother-2.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "mother-3": {
+      "letter": "3",
+      "choice": "您觉得女儿平时能独立做事情吗？",
+      "clue": "mother-3",
+      "required": false,
+      "requires": [],
+      "role": "mother",
+      "lines": [
+        {
+          "id": "mother-3-question",
+          "speaker": "investigator",
+          "text": "您觉得女儿平时能独立做事情吗？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "mother-3-answer",
+          "speaker": "mother",
+          "text": "平时她可以自己安排学习和生活，我知道她已经长大了。但是一个人去陌生的地方，跟平时上学不一样，我还是有点不放心。",
+          "audio": "/app/audio/edge/fixed-inquiry/mother-3.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "mother-4": {
+      "letter": "4",
+      "choice": "您平时会和女儿讨论不同的意见吗？",
+      "clue": "mother-4",
+      "required": false,
+      "requires": [],
+      "role": "mother",
+      "lines": [
+        {
+          "id": "mother-4-question",
+          "speaker": "investigator",
+          "text": "您平时会和女儿讨论不同的意见吗？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "mother-4-answer",
+          "speaker": "mother",
+          "text": "有时候她有自己的想法，可是我多问几句，她就不高兴了。我也不知道怎么跟她好好说话。今天我们俩都太激动了。",
+          "audio": "/app/audio/edge/fixed-inquiry/mother-4.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "daughter-1": {
+      "letter": "1",
+      "choice": "你为什么特别想一个人去旅行？",
+      "clue": "daughter-1",
+      "required": false,
+      "requires": [],
+      "role": "daughter",
+      "lines": [
+        {
+          "id": "daughter-1-question",
+          "speaker": "investigator",
+          "text": "你为什么特别想一个人去旅行？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "daughter-1-answer",
+          "speaker": "daughter",
+          "text": "以前旅行的时候，很多事情都是爸爸妈妈或者朋友安排好的。这次我想自己做决定，也想看看能不能独立处理问题。",
+          "audio": "/app/audio/edge/fixed-inquiry/daughter-1.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "daughter-2": {
+      "letter": "2",
+      "choice": "你为什么没有提前告诉妈妈？",
+      "clue": "daughter-2",
+      "required": false,
+      "requires": [],
+      "role": "daughter",
+      "lines": [
+        {
+          "id": "daughter-2-question",
+          "speaker": "investigator",
+          "text": "你为什么没有提前告诉妈妈？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "daughter-2-answer",
+          "speaker": "daughter",
+          "text": "我怕妈妈一听就不同意，所以想先把旅行计划做好，再告诉她。没想到她先看到了行程单。",
+          "audio": "/app/audio/edge/fixed-inquiry/daughter-2.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "daughter-3": {
+      "letter": "3",
+      "choice": "你已经为旅行做了哪些准备？",
+      "clue": "daughter-3",
+      "required": false,
+      "requires": [],
+      "role": "daughter",
+      "lines": [
+        {
+          "id": "daughter-3-question",
+          "speaker": "investigator",
+          "text": "你已经为旅行做了哪些准备？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "daughter-3-answer",
+          "speaker": "daughter",
+          "text": "我查过高铁的时间，也找了一些想去的景点。不过酒店还没有订好，有些事情还需要再安排。",
+          "audio": "/app/audio/edge/fixed-inquiry/daughter-3.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        }
+      ]
+    },
+    "daughter-4": {
+      "letter": "4",
+      "choice": "妈妈反对的时候，你为什么那么生气？",
+      "clue": "daughter-4",
+      "required": false,
+      "requires": [],
+      "role": "daughter",
+      "lines": [
+        {
+          "id": "daughter-4-question",
+          "speaker": "investigator",
+          "text": "妈妈反对的时候，你为什么那么生气？",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
+        },
+        {
+          "id": "daughter-4-answer",
+          "speaker": "daughter",
+          "text": "我还没来得及告诉她我的计划，她就说不行。我觉得她根本不相信我。我知道她是担心我，但我真的希望她能听听我的想法。",
+          "audio": "/app/audio/edge/fixed-inquiry/daughter-4.mp3",
+          "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。"
         }
       ]
     }
@@ -147,29 +232,53 @@
     }
   ],
   "clues": {
-    "safety": {
-      "title": "过去的担忧经历",
-      "icon": "♡",
-      "text": "去年小雨和同学外出参加活动，手机没电，一度无法联系。妈妈因此对她出远门更加担心。",
-      "source": "补充追问A，非视频已经明确呈现的信息"
+    "mother-1": {
+      "title": "缺少独自远行的经验。",
+      "text": "她以前没有一个人去外地旅行过。我不知道她能不能照顾好自己，要是路上遇到意外，我又不在她身边，怎么办呢？",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "mother"
     },
-    "independence": {
-      "title": "独立决策的愿望",
-      "icon": "↗",
-      "text": "小雨以前外出时常由别人安排。她希望自己做决定，并尝试独立处理问题。",
-      "source": "补充追问B，非视频已经明确呈现的信息"
+    "mother-2": {
+      "title": "妈妈在意没有提前沟通。",
+      "text": "她要一个人出去旅行，却一直没有告诉我。我今天看到行程单才知道这件事。我觉得这么大的事情，她至少应该提前跟我说一声。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "mother"
     },
-    "preparation": {
-      "title": "部分准备已完成，但计划仍不完整",
-      "icon": "⌁",
-      "text": "小雨查过高铁时间，也看过杭州景点，但住宿尚未决定，旅行计划还不完整。",
-      "source": "补充追问C，非视频已经明确呈现的信息"
+    "mother-3": {
+      "title": "认可部分能力，但对独自远行缺乏信心。",
+      "text": "平时她可以自己安排学习和生活，我知道她已经长大了。但是一个人去陌生的地方，跟平时上学不一样，我还是有点不放心。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "mother"
     },
-    "conversation": {
-      "title": "沟通方式加剧了矛盾",
-      "icon": "☏",
-      "text": "小雨感到自己没有说完就被否定；妈妈的追问又被理解成不信任。双方生气后提高音量，解释更少。",
-      "source": "补充追问D，非视频已经明确呈现的信息"
+    "mother-4": {
+      "title": "母女沟通容易受到情绪影响。",
+      "text": "有时候她有自己的想法，可是我多问几句，她就不高兴了。我也不知道怎么跟她好好说话。今天我们俩都太激动了。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "mother"
+    },
+    "daughter-1": {
+      "title": "女儿希望锻炼独立决策能力。",
+      "text": "以前旅行的时候，很多事情都是爸爸妈妈或者朋友安排好的。这次我想自己做决定，也想看看能不能独立处理问题。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "daughter"
+    },
+    "daughter-2": {
+      "title": "担心遭到反对，所以没有提前沟通。",
+      "text": "我怕妈妈一听就不同意，所以想先把旅行计划做好，再告诉她。没想到她先看到了行程单。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "daughter"
+    },
+    "daughter-3": {
+      "title": "已经做了部分准备，但计划不完整。",
+      "text": "我查过高铁的时间，也找了一些想去的景点。不过酒店还没有订好，有些事情还需要再安排。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "daughter"
+    },
+    "daughter-4": {
+      "title": "希望获得理解和信任。",
+      "text": "我还没来得及告诉她我的计划，她就说不行。我觉得她根本不相信我。我知道她是担心我，但我真的希望她能听听我的想法。",
+      "source": "人物回答为教师新编的课堂补充剧情，不是原视频事实或教材原文。",
+      "role": "daughter"
     }
   },
   "speakers": {
@@ -180,58 +289,66 @@
   },
   "narrations": {
     "before": {
-      "id": "narration-before",
+      "id": "fixed-before",
+      "role": "narrator",
+      "text": "女儿正在收拾旅行背包，妈妈走了过来。她们为什么会争吵？请先看一段视频。",
+      "audio": "/app/audio/edge/fixed-inquiry/fixed-before.mp3",
+      "duration": 8.64,
       "speaker": "narrator",
-      "text": "假期快到了。大学生小雨想一个人去杭州旅行两天。周五晚上，她兴冲冲地把这个想法告诉妈妈。没想到，两个人很快就吵了起来。这场争吵到底是怎么回事？让我们一起看看。",
-      "segments": [
-        "假期快到了。",
-        "大学生小雨想一个人去杭州旅行两天。",
-        "周五晚上，她兴冲冲地把这个想法告诉妈妈。",
-        "没想到，两个人很快就吵了起来。",
-        "这场争吵到底是怎么回事？",
-        "让我们一起看看。"
-      ],
-      "source": "用户提供的教学虚构旁白原句"
+      "source": "用户提供或审核的当前视频引导",
+      "captions": [
+        {
+          "text": "女儿正在收拾旅行背包，妈妈走了过来。她们为什么会争吵？请先看一段视频。",
+          "start": 0,
+          "end": 8.64
+        }
+      ]
     },
     "after": {
-      "id": "narration-after",
+      "id": "fixed-after",
+      "role": "narrator",
+      "text": "母女俩不欢而散。你已经知道她们为什么争吵，但事情似乎没有这么简单。作为家庭调解员，你想先和谁聊一聊？",
+      "audio": "/app/audio/edge/fixed-inquiry/fixed-after.mp3",
+      "duration": 16.24,
       "speaker": "narrator",
-      "text": "刚才的争吵让母女俩都很难过。作为调解员，你需要进一步了解她们的想法。你想先和谁聊一聊？",
-      "segments": [
-        "刚才的争吵让母女俩都很难过。",
-        "作为调解员，你需要进一步了解她们的想法。",
-        "你想先和谁聊一聊？"
-      ],
-      "source": "用户提供的教学虚构旁白原句"
+      "source": "用户提供或审核的当前视频引导",
+      "captions": [
+        {
+          "text": "母女俩不欢而散。你已经知道她们为什么争吵，但事情似乎没有这么简单。作为家庭调解员，你想先和谁聊一聊？",
+          "start": 0,
+          "end": 16.24
+        }
+      ]
     }
   },
   "knownFacts": [
     {
-      "title": "女儿的愿望",
-      "text": "女儿想独自旅行，自己安排生活，培养独立生活的能力。",
-      "source": "视频第1、3句"
+      "title": "独自旅行",
+      "text": "女儿说自己要出去旅行，妈妈反对她一个人去。"
     },
     {
-      "title": "妈妈的顾虑",
-      "text": "妈妈担心安全和女儿缺少独自出远门的经验，目前不同意。",
-      "source": "视频第2、4、8句"
+      "title": "没有提前告知",
+      "text": "妈妈说：旅行？你怎么没跟我说过？"
     },
     {
-      "title": "分歧仍在",
-      "text": "双方就旅行发生争执，尚未达成一致；妈妈愿意看计划，还没有答应旅行。",
-      "source": "视频第6—8句"
+      "title": "妈妈担心安全",
+      "text": "妈妈说：我是怕你出事！"
+    },
+    {
+      "title": "女儿渴望自主",
+      "text": "女儿说自己已经不是小孩子，并对妈妈的干预感到不满。"
     }
   ],
   "discussionQuestions": [
-    "怎样兼顾安全和独立？请说明理由。",
-    "怎样改善母女表达和倾听的方式？",
-    "如果发生在你熟悉的家庭，可能会怎样处理？可能与哪些具体经验有关？"
+    "怎样兼顾妈妈和小雨的需要？",
+    "怎样改善她们的沟通？",
+    "双方可以考虑什么办法？请说明理由。"
   ],
   "continuityNotes": [
-    "旁白的旅行两天，与视频的住一晚可衔接为两天一夜；杭州补充了视频未指定的目的地。",
-    "视频中的先查路线、订住宿是计划；追问C说明已查高铁与景点，但住宿未定，没有改写为已预订。",
-    "过去与同学同行，不等于独自出远门；追问A不冲突于妈妈对独自旅行经验不足的判断。",
-    "旁白依照指定剧本概括为争吵，原视频的表演较温和，最后愿意看计划不代表已经同意或和解。",
-    "旁白设定周五晚上；保留的示意动画仍是原有明亮客厅，未重做视频灯光或争吵表演。互动对白中双方仍未和解。"
-  ]
+    "当前情境仅以教师提供的15秒视频分镜为依据，不再使用杭州两天、周五提前告知、去年失联等旧设定。",
+    "八组人物回答为教师新编补充剧情，未获得的线索不提前展示。",
+    "外挂字幕按教师提供的分镜时段配置；未改变MP4音轨或画面。"
+  ],
+  "subtitle": "/videos/travel-alone-new.zh.vtt",
+  "videoDuration": 15.072
 }

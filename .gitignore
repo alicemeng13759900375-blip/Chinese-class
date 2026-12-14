@@ -1,11 +1,50 @@
+# 私有数据、口令、录音与本地模型（不进版本库）
 /private_assets/
 /work/
+
+# 隧道客户端与各类运行日志
+/tools/
+*.log
+*.err.log
+*.out.log
+
+# 临时脚本与调试输出
+/tmp/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 源码与文档备份
+*.bak
+*.bak-*
+*.bak[0-9]*
+*.backup
+
+# 运行错误/输出残留
+*.err
+*.out
+
+# 个人材料表格（不随网站发布）
+*.docx
+*.doc
+
+# 个人教学汇报材料
+/汇报材料/
+
+# 本地启动器与隧道脚本（线上平台不需要）
+*.command
+启动隧道演示.bat
+
+# 本地照片与立绘原始件（授权前不公开）
 /daughter-*.jpg
 /mother-*.jpg
 /daughter-*.png
 /mother-*.png
-__pycache__/
-
 /daughter.jpg
 /mother.jpg
 /daughter.jpeg

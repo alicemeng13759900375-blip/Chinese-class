@@ -1,1 +1,76 @@
 .speech-review-dialog{width:min(1240px,calc(100% - 24px));max-width:1240px;font-family:var(--font-kai);font-size:18px}.speech-review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}.speech-review-grid>.card{position:sticky;top:0}.speech-clip{margin-bottom:20px}.speech-clip h3{margin-top:12px}.speech-clip audio{width:100%}.speech-clip label{font-size:17px;line-height:1.8}.speech-clip input[type=checkbox]{vertical-align:middle}.speech-clip textarea{min-height:90px}.speech-dictionary{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.speech-dictionary td{min-width:160px}.speech-dictionary input{min-width:180px}.speech-add-rule{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:18px}.speech-add-rule label{flex:1}.speech-word-tags{display:flex;gap:8px;flex-wrap:wrap}.speech-word-tags span{padding:6px 10px;border-radius:9px;background:#eef1e6;font-size:16px}#speech-capability{padding:12px;border-left:3px solid #769277;background:#f1f4e9}#speech-job{color:#365944}#speech-analysis{margin-top:22px}.speech-review-dialog>p{max-width:70ch}.speech-player{margin-top:10px}@media(max-width:760px){.speech-review-grid{grid-template-columns:minmax(0,1fr);gap:18px}.speech-review-grid>.card{position:static}.speech-review-dialog{padding:20px 14px}.speech-clip{padding:18px 14px}.speech-add-rule{display:block}.speech-add-rule button{width:100%}}
+
+
+/* ===== 全站大字版：正文 ≥28px，其他文字 ≥20px ===== */
+body{font-size:20px}
+.neg-root,.story-root,.observer-root{font-size:20px}
+p,li,dd,dt,blockquote,.neg-message-text,.fixed-answer,.fixed-mouth-bubble p,.neg-intro-note p,.neg-intro-note ul,.neg-word-bank p,.neg-scaffold-cards p,.fixed-question p,.feedback p,.card p{font-size:28px !important;line-height:1.75}
+h1{font-size:44px !important}
+h2{font-size:36px !important;line-height:1.3}
+h3{font-size:30px !important;line-height:1.35}
+h4{font-size:26px !important}
+small,.small,.eyebrow,.tag,figcaption,time,summary,.neg-flow-stop small,.fixed-clue-line,.neg-quick-clock,.neg-score-card small,.neg-privacy,.neg-room-line{font-size:20px !important}
+button,input,select,textarea,label,.neg-word,.voice-input-btn{font-size:20px !important}
+textarea{font-size:24px !important;line-height:1.7}
+td,th{font-size:22px !important}
+.neg-flow-stop strong{font-size:22px !important}
+.neg-score-card h4{font-size:28px !important}
+.neg-score-dims span{font-size:20px !important}
+.neg-intro-view .actions button,.neg-intro-note,.neg-intro-rules{font-size:20px}
+.neg-intro-name,.neg-mediator b,.neg-mediator-bubble{font-size:20px !important}
+.neg-intro-bubble{font-size:24px !important}
+@media(max-width:760px){h1{font-size:34px !important}h2{font-size:28px !important}h3{font-size:26px !important}}
+
+/* 讨论页：我的语音在左，本轮对话在右 */
+.neg-two-col .neg-voice-card{order:-1}
+.neg-two-col .neg-chat-card{order:2}
+
+/* AI 初评：先肯定 + 怎么改（面向汉语学习者，字大、好读） */
+.neg-score-praise{font-size:21px!important;line-height:1.7!important;margin:10px 0 12px!important;padding:10px 14px;border-left:5px solid #2e7d5b;background:#f1f8f3;border-radius:8px}
+.neg-score-praise strong{display:block;font-size:20px!important;color:#2e7d5b;margin-bottom:2px}
+.neg-score-tips{font-size:21px!important;line-height:1.7!important}
+.neg-score-tips strong{display:block;font-size:20px!important;color:#9a6a12;margin-bottom:4px}
+.neg-score-tips ul{margin:0!important;padding-left:1.3em!important}
+.neg-score-tips li{font-size:21px!important;line-height:1.7!important;margin:0 0 8px!important;list-style:disc}
+/* 采访提纲：问题文字再放大 */
+.fixed-questions button strong{font-size:28px!important;line-height:1.5!important;font-weight:600}
+.fixed-questions button em{font-size:20px!important}
+.fixed-questions button span{font-size:20px!important}
+
+/* 立场页：妈妈/女儿小动画（沿用原创立绘，画风与调查页一致） */
+.neg-role{overflow:hidden}
+.neg-role-figure{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 12px}
+.neg-role-figure img{width:150px!important;height:180px!important;object-fit:contain;margin:0!important;display:block;filter:drop-shadow(0 10px 16px rgba(90,70,35,.16));animation:neg-role-breathe 4.6s ease-in-out infinite}
+.neg-role-a .neg-role-figure img{transform-origin:50% 92%;--sway:-1}
+.neg-role-b .neg-role-figure img{transform-origin:50% 92%;animation-delay:.9s;--sway:1}
+.neg-role-bubble{position:relative;z-index:2;max-width:270px;margin:0 auto 10px;padding:10px 16px;border-radius:16px;background:#fffaf0;border:2px solid #dcc9a6;color:#5c4a33;font-size:20px!important;line-height:1.55;text-align:center;box-shadow:0 6px 16px rgba(90,70,35,.10);opacity:0;transform:translateY(6px) scale(.96);animation:neg-role-bubble-in .7s ease both}
+.neg-role-a .neg-role-bubble{animation-delay:.55s}
+.neg-role-b .neg-role-bubble{animation-delay:1.05s}
+.neg-role-bubble::after{content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#dcc9a6;border-bottom:0}
+.neg-role-bubble::before{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fffaf0;border-bottom:0;z-index:1}
+.neg-role-a{animation:neg-role-slide-left .65s cubic-bezier(.2,.8,.25,1) both}
+.neg-role-b{animation:neg-role-slide-right .65s .18s cubic-bezier(.2,.8,.25,1) both}
+.neg-role h3{margin-top:2px}
+/* 已确认立场 / 自动分配：同一角色的小立绘 */
+.neg-role-figure.settled img{width:140px!important;height:168px!important}
+.neg-role-quick{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px auto 12px}
+.neg-role-quick-img{width:118px!important;height:142px!important;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(90,70,35,.16));animation:neg-role-pop .7s cubic-bezier(.2,.8,.25,1) both,neg-role-breathe 4.6s .7s ease-in-out infinite}
+@keyframes neg-role-slide-left{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes neg-role-slide-right{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes neg-role-bubble-in{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes neg-role-breathe{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(calc(var(--sway,0) * .8deg))}}
+@keyframes neg-role-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@media(max-width:760px){
+ .neg-role-figure img{width:128px!important;height:154px!important}
+ .neg-role-bubble{max-width:230px;font-size:20px!important;padding:9px 13px}
+ .neg-role-quick-img{width:100px!important;height:120px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .neg-role,.neg-role-figure img,.neg-role-bubble,.neg-role-quick-img{animation:none!important;opacity:1!important;transform:none!important}
+}
+.neg-latest-round{margin:6px 0 16px;padding:2px 0 14px;border-bottom:1px dashed #d9cfb8}
+.neg-latest-round h3{font-size:26px!important;line-height:1.5!important;margin:0 0 10px!important;color:#3f5546}
+.neg-round-archive{margin-top:12px}
+.neg-round-archive summary{font-size:20px!important;line-height:1.5!important}
+.neg-danger{color:#9c2f2f!important;border-color:#d9a8a8!important;background:#fff6f4!important}
+.neg-danger:hover{background:#ffe9e5!important}

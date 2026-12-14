@@ -11,7 +11,7 @@ def wav():
 class Negotiation(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();r=Path(self.tmp.name)
-  for name in ['app/game-content.js','config/agents.json']:(r/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,r/name)
+  for name in ['app/game-content.js','config/agents.json','app/fixed-inquiry.json']:(r/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,r/name)
   self.p=PairingService(r);self.a=AgentService(r);self.n=NegotiationService(r,self.p,self.a);self.n._recognize=lambda path:('这是单元测试转写。','explicit-test-stub');self.teacher=self.a.admin_login(self.a.password)['token'];self.serial=0
  def tearDown(self):self.tmp.cleanup()
  def student(self,role=None,passed=True):
@@ -27,14 +27,13 @@ class Negotiation(unittest.TestCase):
   self.n.choose_role(c['token'],{'role':'A'})
   with self.assertRaises(AgentError):self.p.progress(c['token'],{'room':'UNIT'})
  def control(self,**kwargs):return self.n.teacher_action(self.teacher,{'room':'UNIT','action':'control',**kwargs})
- def inquire(self,c):
-  session=self.n.bind_agent(c['token']);role=self.n.state(c['token'])['student']['role'];assigned='mother' if role=='A' else 'daughter'
-  def infer(role,q,h,allowed,*args):
-   replies={'safety':'小雨去年和同学参加活动，手机没电，晚上联系不上，我很着急。','independence':'以前出去玩由家人安排，我想自己做决定，独立处理问题。','preparation':'我查了高铁时间和景点，住宿还没有确定。'}
-   return {'reply':replies[allowed[0]],'fact_ids':allowed},{}
-  self.a.infer=infer
-  for q in (['以前发生过什么事？'] if role=='A' else ['以前为什么想自己做决定？','准备了什么，住宿定了吗？']):self.n.guard_agent(session['token'],assigned);self.a.chat(session['token'],assigned,q)
-  return session
+ def inquire(self,c,ids=None):
+  ids=ids or ['mother-1','mother-2','daughter-1','daughter-2']
+  for question in ids:
+   attempt=self.n.inquiry_start(c['token'],{'question':question})
+   with self.p.db() as d:d.execute('UPDATE n_fixed_attempts SET started=started-3 WHERE learner=?',(c['id'],))
+   self.n.inquiry_complete(c['token'],{'question':question,'attempt':attempt['attempt']})
+  return self.a.create({'group':'archived','members':['test'],'learner':'test'})
  def pair(self):
   a=self.student('A');b=self.student('B');self.inquire(a);self.inquire(b);self.n.finish_inquiry(a['token']);self.n.finish_inquiry(b['token']);self.n.teacher_action(self.teacher,{'room':'UNIT','action':'pair','a':a['id'],'b':b['id']});self.control(discussion_open=1,card_open=1);return a,b,self.n.state(a['token'])['team']['id']
  def voice(self,c,tid,index):
@@ -57,8 +56,9 @@ class Negotiation(unittest.TestCase):
   with self.assertRaises(AgentError):self.control(limit_a=1)
  def test_private_role_scope_and_pairing_during_inquiry(self):
   a=self.student('A');b=self.student('B');sa=self.inquire(a)
-  with self.assertRaises(AgentError):self.n.guard_agent(sa['token'],'daughter')
-  self.n.teacher_action(self.teacher,{'room':'UNIT','action':'auto_pair'});self.assertEqual(self.n.bind_agent(a['token'])['id'],sa['id'])
+  with self.assertRaises(AgentError):self.n.bind_agent(a['token'])
+  self.n.teacher_action(self.teacher,{'room':'UNIT','action':'auto_pair'});self.assertEqual(len(self.n.state(a['token'])['clues']),4)
+  with self.assertRaises(AgentError):self.n.bind_agent(a['token'])
   self.assertEqual(self.n.state(b['token'])['clues'],[])
   with self.assertRaises(AgentError):self.n.finish_inquiry(b['token'])
   self.assertFalse(self.n.state(a['token'])['team']['both_done'])

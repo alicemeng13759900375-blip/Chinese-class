@@ -1,7 +1,7 @@
 import {classroomAccess,syncClassroom} from './classroom-client.js';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function flowRequest(path,body,token=classroomAccess()){
- const response=await fetch('/api/negotiation/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(path==='voice'?55000:12000)});
+ const response=await fetch('/api/negotiation/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout((path==='voice'||path==='asr')?55000:12000)});
  const value=await response.json();if(!response.ok){const error=Error(value.error||'课堂服务暂不可用。');error.status=response.status;error.card=value.card;throw error}return value;
 }
 export async function ownAccess(){await syncClassroom();if(!classroomAccess())throw Error('请先建立自己的学习者代号并连接服务器。');return classroomAccess()}
