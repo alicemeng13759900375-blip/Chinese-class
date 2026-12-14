@@ -275,7 +275,8 @@ CREATE TABLE IF NOT EXISTS n_audit(id INTEGER PRIMARY KEY,room TEXT,action TEXT,
     while True:
      code=''.join(secrets.choice(alphabet) for _ in range(6))
      if code not in existing:break
-    d.execute('INSERT INTO n_rooms(room,quick_mode,preset_students,auto_role,bypass_certificate,limit_a,limit_b,counter) VALUES(?,?,?,?,?,?,?,0)',(code,1 if int(data.get('quick_mode',0)) else 0,int(data.get('preset_students',0)),int(data.get('auto_role',1)),int(data.get('bypass_certificate',0)),10,10))
+    # 快速模式只控制节奏（跳过视频/资格证、面对面讨论）；预置名单与奇偶分立场均默认关闭，由教师在工作台单独开启。
+    d.execute('INSERT INTO n_rooms(room,quick_mode,preset_students,auto_role,bypass_certificate,limit_a,limit_b,counter) VALUES(?,?,?,?,?,?,?,0)',(code,1 if int(data.get('quick_mode',0)) else 0,int(data.get('preset_students',0)),int(data.get('auto_role',0)),int(data.get('bypass_certificate',0)),10,10))
     room=code
     d.execute('INSERT INTO n_audit(room,action,details,created) VALUES(?,?,?,?)',(room,action,json.dumps({k:v for k,v in data.items() if k!='password'},ensure_ascii=False),time.time()))
     return {'room':code,'control':self._room(d,code)}

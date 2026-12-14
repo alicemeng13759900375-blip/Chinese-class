@@ -1,10 +1,12 @@
-import {classroomAccess,syncClassroom} from './classroom-client.js';
+import {classroomAccess,syncClassroom,sharedClassroom} from './classroom-client.js';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function flowRequest(path,body,token=classroomAccess()){
  const response=await fetch('/api/negotiation/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout((path==='voice'||path==='asr')?55000:12000)});
  const value=await response.json();if(!response.ok){const error=Error(value.error||'课堂服务暂不可用。');error.status=response.status;error.card=value.card;throw error}return value;
 }
-export async function ownAccess(){await syncClassroom();if(!classroomAccess())throw Error('请先建立自己的学习者代号并连接服务器。');return classroomAccess()}
+export async function ownAccess(){await syncClassroom();
+ if(!classroomAccess()){await new Promise(r=>setTimeout(r,300));await syncClassroom();}
+ const token=classroomAccess();if(!token)throw Error(sharedClassroom.error||'请先建立自己的学习者代号并连接服务器。');return token}
 export async function loadVoice(id,token=classroomAccess(),teacher=false){const r=await fetch(`/api/negotiation/${teacher?'teacher-media':'media'}?id=${encodeURIComponent(id)}`,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('无权读取这条录音，或录音已不可用。');return URL.createObjectURL(await r.blob())}
 export async function base64Blob(blob){const b=new Uint8Array(await blob.arrayBuffer());let text='';for(let i=0;i<b.length;i+=8192)text+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(text)}
 function encode(samples,rate){const count=Math.floor(samples.length*16000/rate),buffer=new ArrayBuffer(44+count*2),v=new DataView(buffer);let p=0;const str=s=>{for(const c of s)v.setUint8(p++,c.charCodeAt(0))};str('RIFF');v.setUint32(p,36+count*2,true);p+=4;str('WAVEfmt ');v.setUint32(p,16,true);p+=4;v.setUint16(p,1,true);p+=2;v.setUint16(p,1,true);p+=2;v.setUint32(p,16000,true);p+=4;v.setUint32(p,32000,true);p+=4;v.setUint16(p,2,true);p+=2;v.setUint16(p,16,true);p+=2;str('data');v.setUint32(p,count*2,true);p+=4;for(let i=0;i<count;i++){const start=Math.floor(i*rate/16000),end=Math.min(samples.length,Math.max(start+1,Math.floor((i+1)*rate/16000)));let x=0;for(let n=start;n<end;n++)x+=samples[n];v.setInt16(p,Math.max(-32768,Math.min(32767,x/Math.max(1,end-start)*32767)),true);p+=2}return new Blob([buffer],{type:'audio/wav'})}
