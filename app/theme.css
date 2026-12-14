@@ -329,15 +329,46 @@ button, .neg-teacher-tabs button, .observer-toolbar button,
 .observer-panel h2 { font-size: 27px; }
 .clue-dialog h2 { font-size: 29px; }
 
+/* 手机端：仅下调字号，桌面放大层保持不变 */
 @media (max-width: 760px) {
-  :root { font-size: 20px; line-height: 1.85; }
-  body, button, input, select, textarea { font-size: 18px; }
-  h1, .game-title h1, .neg-root h1 { font-size: 30px; }
-  h2, .neg-root h2 { font-size: 26px; }
-  h3 { font-size: 22px; }
-  .speech p, .clue-card p, .board-section p, .vn-line, .fixed-answer { font-size: 19px; }
-  .gift-token, .choice-tiles button { font-size: 20px; }
-  table { font-size: 18px; }
+  :root { font-size: 16px; line-height: 1.7; }
+  body, button, input, select, textarea, dialog { font-size: 16px; }
+
+  h1, .game-title h1, .neg-root h1 { font-size: 23px; }
+  h2, .neg-root h2 { font-size: 20px; }
+  h3 { font-size: 17px; }
+  .observer-panel h2 { font-size: 19px; }
+  .clue-dialog h2 { font-size: 20px; }
+
+  .speech p, .agent-reply, .clue-card p, .board-section p,
+  .vn-line, .fixed-answer, .agent-dialogue .vn-line, #agent-select-caption { font-size: 16px; line-height: 1.75; }
+  .narration-caption { font-size: 17px; line-height: 1.75; }
+
+  .quest-feedback p, .sentence-slots button, .word-bank button,
+  .observer-feedback, .observer-expression p, .observer-rule strong,
+  .suspect-cards button, .neg-round-track li, .clue-dialog,
+  .agent-turn p, .clue-card, .board-section { font-size: 15px; line-height: 1.7; }
+  .gift-token, .choice-tiles button { font-size: 16px; }
+  table { font-size: 15px; }
+  th { font-size: 13px; }
+
+  button, .neg-teacher-tabs button, .observer-toolbar button,
+  .sound-panel button, .voice-actions button, nav button { font-size: 15px; }
+
+  .small, small, .eyebrow, footer, .learnerbar label, .module-status,
+  .quest-back, .quest-stop small, .npc-party>div, .speech strong, .arena-top,
+  .game-instruction, .case-number, .quest-hint, .asset-note, .badge-shelf span,
+  .vn-sound, .vn-sound button, .vn-speaker, .vn-revisit, .board-empty,
+  .teacher-node-preview p, .observer-brand p, .observer-toolbar label,
+  .observer-chapter-pill, .observer-statusline>span, .observer-statusline p,
+  .observer-scene-label, .observer-count, .observer-route, .observer-track small,
+  .observer-rules summary, .observer-task, .observer-words .small,
+  .observer-words span:not(.small), .observer-expression>strong,
+  .observer-prototype-note, .observer-source, #observer-image-status,
+  .observer-view footer, .observer-panel .eyebrow, .brand span, .notice, .tag {
+    font-size: 13px; line-height: 1.6;
+  }
+  .quest-stop strong, .observer-track strong, .observer-panel h2 small { font-size: 14px; }
 }
 
 /* 重播 / 跳过等辅助语音按钮：低调缩小，不喧宾夺主 */

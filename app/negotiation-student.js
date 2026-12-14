@@ -146,7 +146,7 @@ export function renderNegotiation(shell,{mode='mediation',go}){
  function quickBody(s){return quickGuideHTML(s)}
  function discussionBody(s){
   const phase=s.team.round,quick=s.control.quick_mode,introSeen=!!localStorage.getItem(introKey());
-  if((!introSeen||ctx.introAgain)&&phase<=3)return introHTML(quick);
+  if(!quick&&(!introSeen||ctx.introAgain)&&phase<=3)return introHTML(quick);
   if(ctx.roundReview)return roundsBody(s);
   if(phase>=4){
    const pick=localStorage.getItem(pickKey())||'';
@@ -230,7 +230,7 @@ function bindText(kind){const key=`neg-text-draft:${identity}:${ctx.state.team?.
   $('#neg-stop').onclick=async()=>{const blob=await ctx.recorder.stop();$('#neg-stop').disabled=true;updateVoicePermission(ctx.voiceAllowed);if(blob)await keep(blob)};
   $('#neg-audio-file').onchange=async e=>{if(e.target.files[0]){try{await keep(await importRecording(e.target.files[0]))}catch(err){status(err.message)}}};$('#neg-retry-upload').onclick=upload;
   $('#neg-send-voice').onclick=async()=>{if(!ctx.pendingVoice)return;try{const data=await act('voice-confirm',{id:ctx.pendingVoice.id,version:ctx.pendingVoice.version,transcript:$('#neg-transcript').value});localStorage.removeItem(key);await audioStore('delete',key);ctx.pendingVoice=null;ctx.blob=null;$('#neg-voice-confirm').hidden=true;$('#neg-draft-preview').innerHTML='';status('个人作业已提交。')}catch{}};
-  const speakBtn=$('#neg-voice-speak');if(speakBtn){const ta=$('#neg-transcript');if(speechSupported())attachSpeechButton(speakBtn,ta,status);else speakBtn.disabled=true;}
+  const speakBtn=$('#neg-voice-speak');if(speakBtn){const ta=$('#neg-transcript');if(speechSupported())attachSpeechButton(speakBtn,ta,status);else{speakBtn.onclick=()=>status('当前设备不支持语音转文字，请直接在文本框里打字。');speakBtn.title='当前设备不支持语音转文字，请直接打字';}}
   try{if(localStorage.getItem(key)){const blob=await audioStore('get',key);if(blob&&alive())await keep(blob,true)}}catch{status('旧录音草稿读取失败，请保留本机音频副本。')}
  }
  let cardController=null;
@@ -275,7 +275,7 @@ function createCard(area,getState,poll,error,alive){
  area.querySelectorAll('[data-voice-input]').forEach(b=>{
   const ta=$('#neg-'+b.dataset.voiceInput);
   if(speechSupported()) attachSpeechButton(b,ta,status);
-  else b.onclick=()=>toggleVoice(b);
+  else{ b.onclick=()=>status('当前设备（如 iPhone）不支持浏览器语音转文字，请直接在框内打字。'); b.title='当前设备不支持语音转文字，请直接打字'; }
  });
  function update(s){if(!s.card)return;const c=s.card;if(!current||c.version>=current.version)current=c;if(!dirty)fill(current.data);else if(!saving&&!conflict&&current.version!==dirty.version)showConflict(current);
   const open=s.team.submit_allowed&&s.control.card_open&&s.control.discussion_open&&!s.control.paused&&c.status!=='submitted';cardOpen=open;area.querySelectorAll('textarea,input').forEach(n=>n.disabled=!open);area.querySelectorAll('[data-voice-input]').forEach(b=>b.disabled=!open||asrBusy);$('#neg-save-card').disabled=!open||saving;$('#neg-confirm-card').disabled=!open||!!dirty||!!conflict;$('#neg-submit-card').disabled=!open||!!dirty||c.a_confirm!==c.version||c.b_confirm!==c.version;$('#neg-card-confirmations').textContent=`第${c.version}版 · A${c.a_confirm===c.version?'已确认':'未确认'} · B${c.b_confirm===c.version?'已确认':'未确认'}`;$('#neg-card-comment').textContent='教师评语：'+(c.comment||'暂无');if(c.status==='submitted'){status('已正式提交 · '+new Date(c.submitted*1000).toLocaleString('zh-CN'));localStorage.removeItem(key);dirty=null}else if(!dirty&&!saving)status(open?`已同步 · 第${c.version}版。任何修改都会取消双方确认。`:'等待教师开放结果卡提交。');if(dirty&&!saving&&!conflict&&open)save();
