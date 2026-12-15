@@ -15,9 +15,9 @@ export function introHTML(quick=false){
  </div>
  <div class="neg-intro-note">
   ${quick?'<p><strong>讨论问题：</strong>小雨应该一个人去旅行吗？</p>':''}
-  <p><strong>发生了什么：</strong>小雨想一个人去外地旅行，妈妈担心她的安全，两人吵了起来，谁也不肯让。于是妈妈和女儿各自请了一位家庭调解员——就是你们两位。</p>
-  <p><strong>你们要做的事：</strong>代表被委托的一方，把她的担心和理由说清楚，也认真听懂对面那一位。${quick?'协商之后，一起判断你们有没有达成一致，再填写小组结果卡。':'三轮协商后，一起判断你们有没有达成一致，再填写小组结果卡。'}</p>
-  <ul class="neg-intro-rules"><li>你不是来赢的，是来帮这个家找一个双方都能接受的办法。</li><li>代表立场不等于你个人赞同她。</li><li>先说对方最在意的事，再说自己的建议。</li></ul>
+  <p><strong>发生了什么：</strong>小雨想一个人去旅行，妈妈担心她的安全。两个人吵了起来，谁也不让。她们各请了一位调解员，就是你们两位。</p>
+  <p><strong>你们要做的事：</strong>站在你代表的一方，把她的担心和理由说清楚，也认真听对方说。${quick?'讨论以后，一起说说你们有没有达成一致，再填结果卡。':'三轮讨论后，一起说说你们有没有达成一致，再填结果卡。'}</p>
+  <ul class="neg-intro-rules"><li>你不是来赢的，是帮这个家找一个双方都能接受的办法。</li><li>代表一方，不代表你同意她。</li><li>先说对方最担心的事，再说自己的建议。</li></ul>
  </div>
  <div class="actions"><button id="neg-intro-start" class="primary">我了解自己的角色，${quick?'开始协商':'开始第一轮协商'}</button><button id="neg-intro-later">先不看，直接开始协商</button></div>
 </section>`;
@@ -25,10 +25,10 @@ export function introHTML(quick=false){
 /* 三轮协商之后的独立判断页：选择结果，并用三个小动画表现它。 */
 export function outcomeHTML(pick,quick=false){
  const anim=mode=>`<div class="neg-anim neg-anim-${mode}" aria-hidden="true">${figure('left','一方')}<b class="neg-anim-prop"></b>${figure('right','另一方')}</div>`;
- const options=Object.entries(outcomeOptions).map(([k,v])=>`<button type="button" class="neg-outcome-choice ${pick===k?'chosen':''}" data-outcome-pick="${k}" aria-pressed="${pick===k}"><span class="neg-outcome-anim">${anim(k)}</span><strong>${v.name}</strong><small>${k==='agreement'?'双方意见合并，有一个共同方案':k==='partial'?'一部分说拢了，还有分歧':'分歧仍在，各自坚持'}</small></button>`).join('');
- const caption=pick==='agreement'?'两位调解员把方案合到了一起。':pick==='partial'?'有一半的路走通了，剩下的还需要时间。':pick==='disagreement'?'这次没有合上，但把分歧说清楚也是成果。':'';
+ const options=Object.entries(outcomeOptions).map(([k,v])=>`<button type="button" class="neg-outcome-choice ${pick===k?'chosen':''}" data-outcome-pick="${k}" aria-pressed="${pick===k}"><span class="neg-outcome-anim">${anim(k)}</span><strong>${v.name}</strong><small>${k==='agreement'?'两边意见一样，有一个共同办法':k==='partial'?'一部分意见一样，还有不同':'还是不一样，各说各的'}</small></button>`).join('');
+ const caption=pick==='agreement'?'两位调解员把办法合到了一起。':pick==='partial'?'有些说通了，剩下的还要再想想。':pick==='disagreement'?'这次没有说到一起，但把不同想法说清楚也很好。':'';
  return `<section class="neg-outcome-view">
- <div class="neg-outcome-head"><span class="eyebrow">${quick?'协商结束':'三轮协商结束'} · 小组共同判断</span><h2>你们是否达成一致？</h2><p>先一起决定这一个问题，再进入结果卡填写。结果卡仍可用录音输入。没有达成一致也是有效结果，不影响评分。</p></div>
+ <div class="neg-outcome-head"><span class="eyebrow">${quick?'协商结束':'三轮协商结束'} · 小组共同判断</span><h2>你们是否达成一致？</h2><p>先一起回答这一个问题，再填结果卡。结果卡也可以录音输入。没有达成一致也算有效结果，不扣分。</p></div>
  ${pick?`<div class="neg-outcome-stage" data-mode="${pick}">${anim(pick)}<p><strong>${outcomeOptions[pick].name}</strong> · ${esc(caption)}</p></div>`:'<div class="neg-outcome-stage empty"><p>选择你们的协商结果吧！</p></div>'}
  <div class="neg-outcome-choices">${options}</div>
  <div class="actions">${pick?'<button id="neg-outcome-next" class="primary">带着这个结果进入结果卡</button><button id="neg-outcome-reset">重新选择</button>':'<button id="neg-outcome-next" class="primary" disabled>请先选择你们的结果</button>'}</div>
@@ -46,12 +46,12 @@ export function summaryHTML(team,card,quick=false){
   <p class="neg-summary-outcome">${esc(name)}</p>
   <p class="small">${esc(team?.a_label||'A')}（妈妈方）　·　${esc(team?.b_label||'B')}（女儿方）</p>
   <button id="neg-expand-all" class="neg-expand-btn" aria-expanded="false" aria-controls="neg-summary-body">展开全部回顾 <span aria-hidden="true">↓</span></button>
-  <p class="neg-summary-hint">协商过程、双方原话和结果都收在下面，需要时可以一次展开。</p>
+  <p class="neg-summary-hint">讨论过程、双方说的话和结果都在下面，需要时可以一次展开。</p>
  </div>
  <div id="neg-summary-body" class="neg-summary-body" data-open="false">
   <details class="neg-summary-sec"><summary><strong>协商结果</strong></summary><div id="neg-summary-card"></div></details>
   ${archives}
-  <p class="small">回看只读，不会改动已提交的小组结果。</p>
+  <p class="small">这里只能看，不会改掉已经提交的结果。</p>
   <div class="actions"><button id="neg-summary-continue" class="primary">继续下一步</button><button id="neg-summary-home">返回学习首页</button></div>
  </div>
 </section>`;
