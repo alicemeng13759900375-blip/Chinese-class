@@ -46,10 +46,10 @@ export function summaryHTML(team,card,quick=false){
   <p class="neg-summary-outcome">${esc(name)}</p>
   <p class="small">${esc(team?.a_label||'A')}（妈妈方）　·　${esc(team?.b_label||'B')}（女儿方）</p>
   <button id="neg-expand-all" class="neg-expand-btn" aria-expanded="false" aria-controls="neg-summary-body">展开全部回顾 <span aria-hidden="true">↓</span></button>
-  <p class="neg-summary-hint">协商过程、双方原话和结果理由都收在下面，需要时可以一次展开。</p>
+  <p class="neg-summary-hint">协商过程、双方原话和结果都收在下面，需要时可以一次展开。</p>
  </div>
  <div id="neg-summary-body" class="neg-summary-body" data-open="false">
-  <details class="neg-summary-sec"><summary><strong>协商结果与理由</strong></summary><div id="neg-summary-card"></div></details>
+  <details class="neg-summary-sec"><summary><strong>协商结果</strong></summary><div id="neg-summary-card"></div></details>
   ${archives}
   <p class="small">回看只读，不会改动已提交的小组结果。</p>
   <div class="actions"><button id="neg-summary-continue" class="primary">继续下一步</button><button id="neg-summary-home">返回学习首页</button></div>

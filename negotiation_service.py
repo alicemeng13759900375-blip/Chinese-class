@@ -440,8 +440,7 @@ CREATE TABLE IF NOT EXISTS n_audit(id INTEGER PRIMARY KEY,room TEXT,action TEXT,
    d.execute('UPDATE n_cards SET version=version+1,data=?,a_confirm=NULL,b_confirm=NULL,updated=? WHERE team=?',(json.dumps(fields,ensure_ascii=False),time.time(),t['id']));d.execute('INSERT INTO n_card_edits VALUES(?,?,?,?)',(t['id'],request,a['id'],card['version']+1));return {'card':self._card(d,t['id'])}
  def _valid_card(self,card):
   f=card['data']
-  if f['outcome'] not in ['agreement','partial','disagreement'] or len(f['result'])<8 or len(f['reason'])<8:raise AgentError('请选择结果类别，并用自己的中文写清结果或分歧及具体理由（各至少8字）。')
-  if f['reason'].strip('。！! ') in ['我们都同意','我们同意','我们不同意','双方同意','没有什么原因']:raise AgentError('请解释具体理由，不要只写同意或不同意。')
+  if f['outcome'] not in ['agreement','partial','disagreement'] or len(f['result'])<8:raise AgentError('请选择结果类别，并用自己的中文写清协商结果或主要分歧（至少8字）。')
  def confirm_card(self,token,data,submit=False):
   with self.db() as d:
    d.execute('BEGIN IMMEDIATE');a,_=self._student(d,token);t=self._owned_team(d,a,data.get('team'));self._card_gate(d,t);card=self._card(d,t['id'])
