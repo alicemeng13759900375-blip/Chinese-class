@@ -262,7 +262,7 @@ class Handler(SimpleHTTPRequestHandler):
         if unquote(urlsplit(self.path).path).startswith('/videos/'):
             self.serve_video(); return
         path = unquote(urlsplit(self.path).path)
-        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.webp', '.wav', '.mp3', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
+        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.webp', '.wav', '.mp3', '.mp4', '.webm', '.vtt', '.woff2', '.woff')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.woff2','/app/fonts/OFL.txt'))):
             self.send_error(404)
             return
         super().do_GET()
@@ -272,12 +272,12 @@ class Handler(SimpleHTTPRequestHandler):
         if unquote(urlsplit(self.path).path).startswith('/videos/'):
             self.serve_video(head=True); return
         path = unquote(urlsplit(self.path).path)
-        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.webp', '.wav', '.mp3', '.mp4', '.webm', '.vtt')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.ttf','/app/fonts/OFL.txt'))):
+        if path not in ('/', '/index.html') and not (path.startswith('/app/') and '..' not in path and (path.endswith(('.js', '.css', '.png', '.webp', '.wav', '.mp3', '.mp4', '.webm', '.vtt', '.woff2', '.woff')) or path in ('/app/fonts/LXGWWenKaiLite-Regular.woff2','/app/fonts/OFL.txt'))):
             self.send_error(404); return
         super().do_HEAD()
     def end_headers(self):
         _p = urlsplit(self.path).path
-        _static_long = _p.endswith(('.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.mp4', '.webm', '.ttf'))
+        _static_long = _p.endswith(('.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.mp4', '.webm', '.woff2', '.woff'))
         _audio = _p.endswith(('.mp3', '.wav'))
         self.send_header('Cache-Control', 'public, max-age=604800' if _static_long else ('public, max-age=300' if _audio else 'no-store'))
         self.send_header('X-Content-Type-Options', 'nosniff')

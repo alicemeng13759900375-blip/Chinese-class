@@ -1,7 +1,7 @@
 /* Lesson 12 shared visual system. Loaded after activity styles; no task logic. */
 @font-face {
   font-family: 'Lesson WenKai';
-  src: url('/app/fonts/LXGWWenKaiLite-Regular.ttf?v=f799a538a335') format('truetype');
+  src: url('/app/fonts/LXGWWenKaiLite-Regular.woff2?v=20261215c') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
