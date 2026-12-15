@@ -276,8 +276,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404); return
         super().do_HEAD()
     def end_headers(self):
-        _static_long = urlsplit(self.path).path.endswith(('.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.mp4', '.webm', '.ttf', '.mp3', '.wav'))
-        self.send_header('Cache-Control', 'public, max-age=604800' if _static_long else 'no-store')
+        _p = urlsplit(self.path).path
+        _static_long = _p.endswith(('.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.mp4', '.webm', '.ttf'))
+        _audio = _p.endswith(('.mp3', '.wav'))
+        self.send_header('Cache-Control', 'public, max-age=604800' if _static_long else ('public, max-age=300' if _audio else 'no-store'))
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
